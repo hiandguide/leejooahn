@@ -2472,21 +2472,21 @@
                 id: "photo1",
                 title: "주안 추앙（周安 崇拜）",
                 photos: [
-                    { src: "thumbs/photo1.jpg", file: "photo1.jpg", name: "주안추앙.jpg" }
+                    { src: "thumbs/photo1.webp", view: "view/photo1.jpg", file: "photo1.jpg", name: "주안추앙.jpg" }
                 ]
             },
             {
                 id: "photo2",
                 title: "哎呀 风",
                 photos: [
-                    { src: "thumbs/photo2.jpg", file: "photo2.jpg", name: "어이쿠 바람.jpg" }
+                    { src: "thumbs/photo2.webp", view: "view/photo2.jpg", file: "photo2.jpg", name: "어이쿠 바람.jpg" }
                 ]
             },
             {
                 id: "photo3",
                 title: "润唇膏合集",
                 photos: [
-                    { src: "thumbs/photo3.jpg", file: "photo3.jpeg", name: "립밤 모음집.jpg" }
+                    { src: "thumbs/photo3.webp", view: "view/photo3.jpg", file: "photo3.jpeg", name: "립밤 모음집.jpg" }
                 ]
             },
             {
@@ -2496,7 +2496,8 @@
                     var list = [];
                     for (var n = 3887; n <= 3904; n++) {
                         list.push({
-                            src: "thumbs/g4_" + n + ".jpg",
+                            src: "thumbs/g4_" + n + ".webp",
+                            view: "view/g4_" + n + ".jpg",
                             file: "gallery4/IMG_" + n + ".JPG",
                             name: "이주안_" + n + ".JPG"
                         });
@@ -2508,11 +2509,11 @@
                 id: "gallery5",
                 title: "HIAND历史头像",
                 photos: [
-                    { src: "thumbs/lstx5.jpg", file: "lstx/lstx5.jpeg", name: "이주안_历史头像5.jpg" },
-                    { src: "thumbs/lstx4.jpg", file: "lstx/lstx4.JPG", name: "이주안_历史头像4.jpg" },
-                    { src: "thumbs/lstx3.jpg", file: "lstx/lstx3.JPG", name: "이주안_历史头像3.jpg" },
-                    { src: "thumbs/lstx2.jpg", file: "lstx/lstx2.JPG", name: "이주안_历史头像2.jpg" },
-                    { src: "thumbs/lstx1.jpg", file: "lstx/lstx1.jpg", name: "이주안_历史头像1.jpg" }
+                    { src: "thumbs/lstx5.webp", view: "view/lstx5.jpg", file: "lstx/lstx5.jpeg", name: "이주안_历史头像5.jpg" },
+                    { src: "thumbs/lstx4.webp", view: "view/lstx4.jpg", file: "lstx/lstx4.JPG", name: "이주안_历史头像4.jpg" },
+                    { src: "thumbs/lstx3.webp", view: "view/lstx3.jpg", file: "lstx/lstx3.JPG", name: "이주안_历史头像3.jpg" },
+                    { src: "thumbs/lstx2.webp", view: "view/lstx2.jpg", file: "lstx/lstx2.JPG", name: "이주안_历史头像2.jpg" },
+                    { src: "thumbs/lstx1.webp", view: "view/lstx1.jpg", file: "lstx/lstx1.jpg", name: "이주안_历史头像1.jpg" }
                 ]
             }
         ];
@@ -2610,23 +2611,35 @@
             if (!currentAlbum) return;
             var html = "";
             currentAlbum.photos.forEach(function (p, i) {
-                html += '<div class="viewer-slide"><img alt="" data-i="' + i + '" loading="lazy" decoding="async"></div>';
+                /* 先挂缩略图，保证打开就是有画面的，不是黑屏 */
+                html += '<div class="viewer-slide"><img alt="" data-i="' + i + '" src="' + p.src + '" loading="lazy" decoding="async"></div>';
             });
             viewerTrack.innerHTML = html;
             slides = Array.prototype.slice.call(viewerTrack.querySelectorAll("img"));
             ensureLoaded(currentIndex);
         }
 
-        /* 只给当前附近几张喂 src，远处留空，滑动时随用随取 */
+        /* 后台把原图换上；当前这张优先，左右各一张次之，再远的延后 */
+        function loadFull(i) {
+            if (!currentAlbum || i < 0 || i >= slides.length) return;
+            var img = slides[i];
+            if (!img || img.getAttribute("data-full")) return;
+            img.setAttribute("data-full", "1");
+            var full = new Image();
+            full.onload = function () {
+                if (slides[i] === img) img.src = full.src;
+            };
+            full.src = currentAlbum.photos[i].view || currentAlbum.photos[i].file;
+        }
+
         function ensureLoaded(center) {
-            if (!currentAlbum) return;
-            for (var i = center - 2; i <= center + 2; i++) {
-                if (i < 0 || i >= slides.length) continue;
-                var img = slides[i];
-                if (img && !img.getAttribute("src")) {
-                    img.src = currentAlbum.photos[i].file;
-                }
-            }
+            loadFull(center);
+            loadFull(center + 1);
+            loadFull(center - 1);
+            setTimeout(function () {
+                loadFull(center + 2);
+                loadFull(center - 2);
+            }, 260);
         }
 
         function applyTransform(px, animate) {
