@@ -10,8 +10,22 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>李周安 HIAND 指南</title>
+    <!-- 分享预览（微信/微博/Twitter 等） -->
+    <meta name="description" content="李周安（이주안）中文应援指南：作品列表、照片下载、HIAND 问答、推荐视频与幕后花絮。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HIAND Guide">
+    <meta property="og:title" content="李周安 이주안 · HIAND 指南">
+    <meta property="og:description" content="李周安（이주안）中文应援指南：作品列表、照片下载、HIAND 问答、推荐视频与幕后花絮。">
+    <meta property="og:url" content="https://hiandguide.github.io/leejooahn/">
+    <meta property="og:image" content="https://hiandguide.github.io/leejooahn/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="李周安 이주안 · HIAND 指南">
+    <meta name="twitter:description" content="李周安（이주안）中文应援指南：作品列表、照片下载、HIAND 问答、推荐视频与幕后花絮。">
+    <meta name="twitter:image" content="https://hiandguide.github.io/leejooahn/og.jpg">
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-dark: #0f1419;
@@ -52,6 +66,8 @@
             line-height: 1.6;
             margin: 0;
             padding-bottom: 0 !important;
+            /* 允许双指缩放，但屏蔽双击放大（避免误触把页面放大） */
+            touch-action: manipulation;
             /* keep-all 保证韩文不被随意拆开，anywhere 保证长句/长英文在窄屏也一定会换行 */
             word-break: keep-all;
             overflow-wrap: anywhere;
@@ -631,6 +647,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
             gap: 1rem;
+            align-items: start;
         }
         .video-card {
             background: rgba(255, 255, 255, 0.03);
@@ -660,6 +677,9 @@
             flex-wrap: wrap;
             gap: 6px;
         }
+        .video-links[hidden] {
+            display: none;
+        }
         .video-btn {
             background: rgba(255, 255, 255, 0.06);
             color: #e5e7eb;
@@ -682,6 +702,32 @@
             color: #000000;
             font-weight: 700;
             border-color: var(--accent-green);
+        }
+        .video-toggle {
+            align-self: flex-start;            margin-top: 0.7rem;
+            padding: 6px 12px;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: color 0.18s ease, border-color 0.18s ease;
+            touch-action: manipulation;
+        }
+        .video-toggle:hover {
+            color: var(--text-main);
+            border-color: var(--accent-green);
+        }
+        .video-note {
+            margin: calc(-0.4rem) 0 1rem;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            line-height: 1.6;
         }
         @media (max-width: 640px) {
             .hero { padding: 1.9rem 1rem 1.3rem; }
@@ -1093,13 +1139,359 @@
                 scroll-behavior: auto !important;
             }
         }
-    </style>
+        /* ===== 相册（照片库） ===== */
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(45%, 160px), 1fr));
+            gap: 0.9rem;
+        }
+        .album {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .album-cover {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(255, 255, 255, 0.04));
+        }
+        .album-cover img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* 封面上的文字（微信相簿那种压在图片上的效果） */
+        .album-cover::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 58%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+        .album-label {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 8px;
+            z-index: 2;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
+        .album-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            min-width: 24px;
+            padding: 2px 7px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        @media (hover: hover) {
+            .album:hover .album-cover img { transform: scale(1.045); }
+        }
+        .album-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .album-count {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .gallery-hint {
+            margin-top: 0.9rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        /* 相册内页 */
+        .album-sheet {
+            position: fixed;
+            inset: 0;
+            z-index: 10001;
+            display: none;
+            flex-direction: column;
+            background: #0f1419;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        .album-sheet.open { display: flex; animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes sheetUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: none; }
+        }
+        .album-sheet-head {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+            background: #0f1419;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .album-sheet-head button {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 1rem;
+            cursor: pointer;
+            flex: none;
+        }
+        .album-sheet-title { font-size: 0.98rem; font-weight: 700; color: #ffffff; }
+        .album-sheet-sub { font-size: 0.76rem; color: var(--text-muted); }
+        .album-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 3px;
+            padding: 3px;
+        }
+        .album-photo {
+            position: relative;
+            width: 100%;
+            padding: 0;
+            padding-top: 100%;
+            border: 0;
+            background: rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .album-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* 大图查看 */
+        .photo-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 10002;
+            display: none;
+            flex-direction: column;
+            background: #000000;
+        }
+        .photo-viewer.open { display: flex; animation: viewerFade 0.18s ease; }
+        @keyframes viewerFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .viewer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+            color: #ffffff;
+            font-size: 0.85rem;
+        }
+        .viewer-bar button {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .viewer-stage {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+        }
+        .viewer-track {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            will-change: transform;
+        }
+        .viewer-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .viewer-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            -webkit-user-drag: none;
+        }
+        .viewer-actions {
+            padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .viewer-hint {
+            margin: 0;
+            text-align: center;
+            font-size: 0.74rem;
+            color: #9ca3af;
+        }
+        .viewer-download {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px;
+            border-radius: 12px;
+            background: var(--accent-green);
+            color: #04231a;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+        /* 长按菜单 */
+        .action-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10003;
+            padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+            background: #ffffff;
+            border-radius: 16px 16px 0 0;
+            transform: translateY(110%);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+        }
+        .action-sheet.open { transform: translateY(0); }
+        .action-sheet button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 14px;
+            border: 0;
+            border-radius: 10px;
+            background: #f6f6f6;
+            color: #111111;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .action-sheet button + button { margin-top: 8px; }
+        .action-sheet .action-cancel { justify-content: center; font-weight: 500; color: #666666; }
+        @media (min-width: 641px) {
+            .album-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .album-photo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; padding: 4px; }
+        }
+    
+        .i {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            display: inline-block;
+            vertical-align: -0.125em;
+            flex: 0 0 auto;
+            pointer-events: none;
+        }
+        /* 原来针对 <i> 的样式，同步到新的 <svg class="i"> */
+        .card-header .i { color: var(--accent-green); font-size: 1.15rem; }
+        .tip-title > .i { flex: 0 0 auto; margin-top: 0.2em; color: var(--accent-gold); }
+        .search-box .i { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .faq-question .i { color: var(--text-muted); transition: transform 0.3s ease, color 0.3s ease; flex: none; }
+        .faq-item.open .faq-question .i { transform: rotate(180deg); color: var(--accent-green); }
+        .photo-fallback .i { font-size: 1.5rem; opacity: 0.75; }
+        .gallery-card .i { font-size: 1.8rem; }
+        .video-title .i { color: #ef4444; }    </style>
 </head>
 <body>
+    <!-- 图标：Font Awesome Free 6.4.0，CC BY 4.0 / SIL OFL 1.1，https://fontawesome.com/license/free -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol>
+<symbol id="i-video" viewBox="0 0 576 512"><path d="M0 128C0 92.7 28.7 64 64 64H320c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128zM559.1 99.8c10.4 5.6 16.9 16.4 16.9 28.2V384c0 11.8-6.5 22.6-16.9 28.2s-23 5-32.9-1.6l-96-64L416 337.1V320 192 174.9l14.2-9.5 96-64c9.8-6.5 22.4-7.2 32.9-1.6z"/></symbol>
+<symbol id="i-link" viewBox="0 0 640 512"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></symbol>
+<symbol id="i-image" viewBox="0 0 512 512"><path d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM323.8 202.5c-4.5-6.6-11.9-10.5-19.8-10.5s-15.4 3.9-19.8 10.5l-87 127.6L170.7 297c-4.6-5.7-11.5-9-18.7-9s-14.2 3.3-18.7 9l-64 80c-5.8 7.2-6.9 17.1-2.9 25.4s12.4 13.6 21.6 13.6h96 32H424c8.9 0 17.1-4.9 21.2-12.8s3.6-17.4-1.4-24.7l-120-176zM112 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></symbol>
+<symbol id="i-download" viewBox="0 0 512 512"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 448 512"><path d="M416 0C400 0 288 32 288 176V288c0 35.3 28.7 64 64 64h32V480c0 17.7 14.3 32 32 32s32-14.3 32-32V352 240 32c0-17.7-14.3-32-32-32zM64 16C64 7.8 57.9 1 49.7 .1S34.2 4.6 32.4 12.5L2.1 148.8C.7 155.1 0 161.5 0 167.9c0 45.9 35.1 83.6 80 87.7V480c0 17.7 14.3 32 32 32s32-14.3 32-32V255.6c44.9-4.1 80-41.8 80-87.7c0-6.4-.7-12.8-2.1-19.1L191.6 12.5c-1.8-8-9.3-13.3-17.4-12.4S160 7.8 160 16V150.2c0 5.4-4.4 9.8-9.8 9.8c-5.1 0-9.3-3.9-9.8-9L127.9 14.6C127.2 6.3 120.3 0 112 0s-15.2 6.3-15.9 14.6L83.7 151c-.5 5.1-4.7 9-9.8 9c-5.4 0-9.8-4.4-9.8-9.8V16zm48.3 152l-.3 0-.3 0 .3-.7 .3 .7z"/></symbol>
+<symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></symbol>
+<symbol id="i-magnifying-glass" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></symbol>
+<symbol id="i-comment-dots" viewBox="0 0 512 512"><path d="M256 448c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9c-5.5 9.2-11.1 16.6-15.2 21.6c-2.1 2.5-3.7 4.4-4.9 5.7c-.6 .6-1 1.1-1.3 1.4l-.3 .3 0 0 0 0 0 0 0 0c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c28.7 0 57.6-8.9 81.6-19.3c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+<symbol id="i-spray-can" viewBox="0 0 512 512"><path d="M128 0h64c17.7 0 32 14.3 32 32v96H96V32c0-17.7 14.3-32 32-32zM0 256c0-53 43-96 96-96H224c53 0 96 43 96 96V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V256zm240 80A80 80 0 1 0 80 336a80 80 0 1 0 160 0zM256 64a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM384 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm64 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM448 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM384 128a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
+<symbol id="i-layer-group" viewBox="0 0 576 512"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 448 512"><path d="M224 0c-17.7 0-32 14.3-32 32V51.2C119 66 64 130.6 64 208v18.8c0 47-17.3 92.4-48.5 127.6l-7.4 8.3c-8.4 9.4-10.4 22.9-5.3 34.4S19.4 416 32 416H416c12.6 0 24-7.4 29.2-18.9s3.1-25-5.3-34.4l-7.4-8.3C401.3 319.2 384 273.9 384 226.8V208c0-77.4-55-142-128-156.8V32c0-17.7-14.3-32-32-32zm45.3 493.3c12-12 18.7-28.3 18.7-45.3H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7z"/></symbol>
+<symbol id="i-circle-question" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+<symbol id="i-book" viewBox="0 0 448 512"><path d="M96 0C43 0 0 43 0 96V416c0 53 43 96 96 96H384h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V384c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32H384 96zm0 384H352v64H96c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16zm16 48H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 576 512"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"/></symbol>
+<symbol id="i-hand-point-up" viewBox="0 0 384 512"><path d="M32 32C32 14.3 46.3 0 64 0S96 14.3 96 32V240H32V32zM224 192c0-17.7 14.3-32 32-32s32 14.3 32 32v64c0 17.7-14.3 32-32 32s-32-14.3-32-32V192zm-64-64c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32s-32-14.3-32-32V160c0-17.7 14.3-32 32-32zm160 96c0-17.7 14.3-32 32-32s32 14.3 32 32v64c0 17.7-14.3 32-32 32s-32-14.3-32-32V224zm-96 88l0-.6c9.4 5.4 20.3 8.6 32 8.6c13.2 0 25.4-4 35.6-10.8c8.7 24.9 32.5 42.8 60.4 42.8c11.7 0 22.6-3.1 32-8.6V352c0 88.4-71.6 160-160 160H162.3c-42.4 0-83.1-16.9-113.1-46.9L37.5 453.5C13.5 429.5 0 396.9 0 363V336c0-35.3 28.7-64 64-64h88c22.1 0 40 17.9 40 40s-17.9 40-40 40H96c-8.8 0-16 7.2-16 16s7.2 16 16 16h56c39.8 0 72-32.2 72-72z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 640 512"><path d="M64 64V352H576V64H64zM0 64C0 28.7 28.7 0 64 0H576c35.3 0 64 28.7 64 64V352c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zM128 448H512c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol>
+<symbol id="i-headset" viewBox="0 0 512 512"><path d="M256 48C141.1 48 48 141.1 48 256v40c0 13.3-10.7 24-24 24s-24-10.7-24-24V256C0 114.6 114.6 0 256 0S512 114.6 512 256V400.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24H240c-26.5 0-48-21.5-48-48s21.5-48 48-48h32c17.8 0 33.3 9.7 41.6 24l110.4 .1c22.1 0 40-17.9 40-40V256c0-114.9-93.1-208-208-208zM144 208h16c17.7 0 32 14.3 32 32V352c0 17.7-14.3 32-32 32H144c-35.3 0-64-28.7-64-64V272c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64v48c0 35.3-28.7 64-64 64H352c-17.7 0-32-14.3-32-32V240c0-17.7 14.3-32 32-32h16z"/></symbol>
+<symbol id="i-signature" viewBox="0 0 640 512"><path d="M192 128c0-17.7 14.3-32 32-32s32 14.3 32 32v7.8c0 27.7-2.4 55.3-7.1 82.5l-84.4 25.3c-40.6 12.2-68.4 49.6-68.4 92v71.9c0 40 32.5 72.5 72.5 72.5c26 0 50-13.9 62.9-36.5l13.9-24.3c26.8-47 46.5-97.7 58.4-150.5l94.4-28.3-12.5 37.5c-3.3 9.8-1.6 20.5 4.4 28.8s15.7 13.3 26 13.3H544c17.7 0 32-14.3 32-32s-14.3-32-32-32H460.4l18-53.9c3.8-11.3 .9-23.8-7.4-32.4s-20.7-11.8-32.2-8.4L316.4 198.1c2.4-20.7 3.6-41.4 3.6-62.3V128c0-53-43-96-96-96s-96 43-96 96v32c0 17.7 14.3 32 32 32s32-14.3 32-32V128zm-9.2 177l49-14.7c-10.4 33.8-24.5 66.4-42.1 97.2l-13.9 24.3c-1.5 2.6-4.3 4.3-7.4 4.3c-4.7 0-8.5-3.8-8.5-8.5V335.6c0-14.1 9.3-26.6 22.8-30.7zM24 368c-13.3 0-24 10.7-24 24s10.7 24 24 24H64.3c-.2-2.8-.3-5.6-.3-8.5V368H24zm592 48c13.3 0 24-10.7 24-24s-10.7-24-24-24H305.9c-6.7 16.3-14.2 32.3-22.3 48H616z"/></symbol>
+<symbol id="i-address-card" viewBox="0 0 576 512"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm80 256h64c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zm256-32H496c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H496c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H496c8.8 0 16 7.2 16 16s-7.2 16-16 16H368c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></symbol>
+<symbol id="i-ruler-vertical" viewBox="0 0 256 512"><path d="M0 48C0 21.5 21.5 0 48 0H208c26.5 0 48 21.5 48 48V96H176c-8.8 0-16 7.2-16 16s7.2 16 16 16h80v64H176c-8.8 0-16 7.2-16 16s7.2 16 16 16h80v64H176c-8.8 0-16 7.2-16 16s7.2 16 16 16h80v64H176c-8.8 0-16 7.2-16 16s7.2 16 16 16h80v48c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V48z"/></symbol>
+<symbol id="i-cake-candles" viewBox="0 0 448 512"><path d="M86.4 5.5L61.8 47.6C58 54.1 56 61.6 56 69.2V72c0 22.1 17.9 40 40 40s40-17.9 40-40V69.2c0-7.6-2-15-5.8-21.6L105.6 5.5C103.6 2.1 100 0 96 0s-7.6 2.1-9.6 5.5zm128 0L189.8 47.6c-3.8 6.5-5.8 14-5.8 21.6V72c0 22.1 17.9 40 40 40s40-17.9 40-40V69.2c0-7.6-2-15-5.8-21.6L233.6 5.5C231.6 2.1 228 0 224 0s-7.6 2.1-9.6 5.5zM317.8 47.6c-3.8 6.5-5.8 14-5.8 21.6V72c0 22.1 17.9 40 40 40s40-17.9 40-40V69.2c0-7.6-2-15-5.8-21.6L361.6 5.5C359.6 2.1 356 0 352 0s-7.6 2.1-9.6 5.5L317.8 47.6zM128 176c0-17.7-14.3-32-32-32s-32 14.3-32 32v48c-35.3 0-64 28.7-64 64v71c8.3 5.2 18.1 9 28.8 9c13.5 0 27.2-6.1 38.4-13.4c5.4-3.5 9.9-7.1 13-9.7c1.5-1.3 2.7-2.4 3.5-3.1c.4-.4 .7-.6 .8-.8l.1-.1 0 0 0 0s0 0 0 0s0 0 0 0c3.1-3.2 7.4-4.9 11.9-4.8s8.6 2.1 11.6 5.4l0 0 0 0 .1 .1c.1 .1 .4 .4 .7 .7c.7 .7 1.7 1.7 3.1 3c2.8 2.6 6.8 6.1 11.8 9.5c10.2 7.1 23 13.1 36.3 13.1s26.1-6 36.3-13.1c5-3.5 9-6.9 11.8-9.5c1.4-1.3 2.4-2.3 3.1-3c.3-.3 .6-.6 .7-.7l.1-.1c3-3.5 7.4-5.4 12-5.4s9 2 12 5.4l.1 .1c.1 .1 .4 .4 .7 .7c.7 .7 1.7 1.7 3.1 3c2.8 2.6 6.8 6.1 11.8 9.5c10.2 7.1 23 13.1 36.3 13.1s26.1-6 36.3-13.1c5-3.5 9-6.9 11.8-9.5c1.4-1.3 2.4-2.3 3.1-3c.3-.3 .6-.6 .7-.7l.1-.1c2.9-3.4 7.1-5.3 11.6-5.4s8.7 1.6 11.9 4.8l0 0 0 0 0 0 .1 .1c.2 .2 .4 .4 .8 .8c.8 .7 1.9 1.8 3.5 3.1c3.1 2.6 7.5 6.2 13 9.7c11.2 7.3 24.9 13.4 38.4 13.4c10.7 0 20.5-3.9 28.8-9V288c0-35.3-28.7-64-64-64V176c0-17.7-14.3-32-32-32s-32 14.3-32 32v48H256V176c0-17.7-14.3-32-32-32s-32 14.3-32 32v48H128V176zM448 394.6c-8.5 3.3-18.2 5.4-28.8 5.4c-22.5 0-42.4-9.9-55.8-18.6c-4.1-2.7-7.8-5.4-10.9-7.8c-2.8 2.4-6.1 5-9.8 7.5C329.8 390 310.6 400 288 400s-41.8-10-54.6-18.9c-3.5-2.4-6.7-4.9-9.4-7.2c-2.7 2.3-5.9 4.7-9.4 7.2C201.8 390 182.6 400 160 400s-41.8-10-54.6-18.9c-3.7-2.6-7-5.2-9.8-7.5c-3.1 2.4-6.8 5.1-10.9 7.8C71.2 390.1 51.3 400 28.8 400c-10.6 0-20.3-2.2-28.8-5.4V480c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V394.6z"/></symbol>
+<symbol id="i-user" viewBox="0 0 448 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></symbol>
+<symbol id="i-wand-magic-sparkles" viewBox="0 0 576 512"><path d="M234.7 42.7L197 56.8c-3 1.1-5 4-5 7.2s2 6.1 5 7.2l37.7 14.1L248.8 123c1.1 3 4 5 7.2 5s6.1-2 7.2-5l14.1-37.7L315 71.2c3-1.1 5-4 5-7.2s-2-6.1-5-7.2L277.3 42.7 263.2 5c-1.1-3-4-5-7.2-5s-6.1 2-7.2 5L234.7 42.7zM46.1 395.4c-18.7 18.7-18.7 49.1 0 67.9l34.6 34.6c18.7 18.7 49.1 18.7 67.9 0L529.9 116.5c18.7-18.7 18.7-49.1 0-67.9L495.3 14.1c-18.7-18.7-49.1-18.7-67.9 0L46.1 395.4zM484.6 82.6l-105 105-23.3-23.3 105-105 23.3 23.3zM7.5 117.2C3 118.9 0 123.2 0 128s3 9.1 7.5 10.8L64 160l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L128 160l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L128 96 106.8 39.5C105.1 35 100.8 32 96 32s-9.1 3-10.8 7.5L64 96 7.5 117.2zm352 256c-4.5 1.7-7.5 6-7.5 10.8s3 9.1 7.5 10.8L416 416l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L480 416l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L480 352l-21.2-56.5c-1.7-4.5-6-7.5-10.8-7.5s-9.1 3-10.8 7.5L416 352l-56.5 21.2z"/></symbol>
+<symbol id="i-clapperboard" viewBox="0 0 512 512"><path d="M448 32H361.9l-1 1-127 127h92.1l1-1L453.8 32.3c-1.9-.2-3.8-.3-5.8-.3zm64 128V96c0-15.1-5.3-29.1-14-40l-104 104H512zM294.1 32H201.9l-1 1L73.9 160h92.1l1-1 127-127zM64 32C28.7 32 0 60.7 0 96v64H6.1l1-1 127-127H64zM512 192H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V192z"/></symbol>
+<symbol id="i-comments" viewBox="0 0 640 512"><path d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 9.4-8.7 17.7-14.2 24.7c-4.8 6.2-9.7 11-13.3 14.3c-1.8 1.6-3.3 2.9-4.3 3.7c-.5 .4-.9 .7-1.1 .8l-.2 .2 0 0 0 0C1 327.2-1.4 334.4 .8 340.9S9.1 352 16 352c21.8 0 43.8-5.6 62.1-12.5c9.2-3.5 17.8-7.4 25.3-11.4C134.1 343.3 169.8 352 208 352zM448 176c0 112.3-99.1 196.9-216.5 207C255.8 457.4 336.4 512 432 512c38.2 0 73.9-8.7 104.7-23.9c7.5 4 16 7.9 25.2 11.4c18.3 6.9 40.3 12.5 62.1 12.5c6.9 0 13.1-4.5 15.2-11.1c2.1-6.6-.2-13.8-5.8-17.9l0 0 0 0-.2-.2c-.2-.2-.6-.4-1.1-.8c-1-.8-2.5-2-4.3-3.7c-3.6-3.3-8.5-8.1-13.3-14.3c-5.5-7-10.7-15.4-14.2-24.7c24.9-29 39.6-64.7 39.6-103.4c0-92.8-84.9-168.9-192.6-175.5c.4 5.1 .6 10.3 .6 15.5z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol>
+<symbol id="i-mobile-screen" viewBox="0 0 384 512"><path d="M16 64C16 28.7 44.7 0 80 0H304c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H80c-35.3 0-64-28.7-64-64V64zM144 448c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16s-7.2-16-16-16H160c-8.8 0-16 7.2-16 16zM304 64H80V384H304V64z"/></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 640 512"><path d="M96 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32V224v64V448c0 17.7-14.3 32-32 32H128c-17.7 0-32-14.3-32-32V384H64c-17.7 0-32-14.3-32-32V288c-17.7 0-32-14.3-32-32s14.3-32 32-32V160c0-17.7 14.3-32 32-32H96V64zm448 0v64h32c17.7 0 32 14.3 32 32v64c17.7 0 32 14.3 32 32s-14.3 32-32 32v64c0 17.7-14.3 32-32 32H544v64c0 17.7-14.3 32-32 32H480c-17.7 0-32-14.3-32-32V288 224 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32zM416 224v64H224V224H416z"/></symbol>
+<symbol id="i-film" viewBox="0 0 512 512"><path d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM48 368v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16H416zM48 240v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H416zM48 112v32c0 8.8 7.2 16 16 16H96c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zM416 96c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H416zM160 128v64c0 17.7 14.3 32 32 32H320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32H192c-17.7 0-32 14.3-32 32zm32 160c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32H320c17.7 0 32-14.3 32-32V320c0-17.7-14.3-32-32-32H192z"/></symbol>
+<symbol id="i-glasses" viewBox="0 0 576 512"><path d="M118.6 80c-11.5 0-21.4 7.9-24 19.1L57 260.3c20.5-6.2 48.3-12.3 78.7-12.3c32.3 0 61.8 6.9 82.8 13.5c10.6 3.3 19.3 6.7 25.4 9.2c3.1 1.3 5.5 2.4 7.3 3.2c.9 .4 1.6 .7 2.1 1l.6 .3 .2 .1 .1 0 0 0 0 0s0 0-6.3 12.7h0l6.3-12.7c5.8 2.9 10.4 7.3 13.5 12.7h40.6c3.1-5.3 7.7-9.8 13.5-12.7l6.3 12.7h0c-6.3-12.7-6.3-12.7-6.3-12.7l0 0 0 0 .1 0 .2-.1 .6-.3c.5-.2 1.2-.6 2.1-1c1.8-.8 4.2-1.9 7.3-3.2c6.1-2.6 14.8-5.9 25.4-9.2c21-6.6 50.4-13.5 82.8-13.5c30.4 0 58.2 6.1 78.7 12.3L481.4 99.1c-2.6-11.2-12.6-19.1-24-19.1c-3.1 0-6.2 .6-9.2 1.8L416.9 94.3c-12.3 4.9-26.3-1.1-31.2-13.4s1.1-26.3 13.4-31.2l31.3-12.5c8.6-3.4 17.7-5.2 27-5.2c33.8 0 63.1 23.3 70.8 56.2l43.9 188c1.7 7.3 2.9 14.7 3.5 22.1c.3 1.9 .5 3.8 .5 5.7v6.7V352v16c0 61.9-50.1 112-112 112H419.7c-59.4 0-108.5-46.4-111.8-105.8L306.6 352H269.4l-1.2 22.2C264.9 433.6 215.8 480 156.3 480H112C50.1 480 0 429.9 0 368V352 310.7 304c0-1.9 .2-3.8 .5-5.7c.6-7.4 1.8-14.8 3.5-22.1l43.9-188C55.5 55.3 84.8 32 118.6 32c9.2 0 18.4 1.8 27 5.2l31.3 12.5c12.3 4.9 18.3 18.9 13.4 31.2s-18.9 18.3-31.2 13.4L127.8 81.8c-2.9-1.2-6-1.8-9.2-1.8zM64 325.4V368c0 26.5 21.5 48 48 48h44.3c25.5 0 46.5-19.9 47.9-45.3l2.5-45.6c-2.3-.8-4.9-1.7-7.5-2.5c-17.2-5.4-39.9-10.5-63.6-10.5c-23.7 0-46.2 5.1-63.2 10.5c-3.1 1-5.9 1.9-8.5 2.9zM512 368V325.4c-2.6-.9-5.5-1.9-8.5-2.9c-17-5.4-39.5-10.5-63.2-10.5c-23.7 0-46.4 5.1-63.6 10.5c-2.7 .8-5.2 1.7-7.5 2.5l2.5 45.6c1.4 25.4 22.5 45.3 47.9 45.3H464c26.5 0 48-21.5 48-48z"/></symbol>
+<symbol id="i-location-dot" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 448 512"><path d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zm64 80v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm128 0v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H208c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H336zM64 400v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H208zm112 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H336c-8.8 0-16 7.2-16 16z"/></symbol>
+<symbol id="i-hand" viewBox="0 0 512 512"><path d="M256 0c-25.3 0-47.2 14.7-57.6 36c-7-2.6-14.5-4-22.4-4c-35.3 0-64 28.7-64 64V261.5l-2.7-2.7c-25-25-65.5-25-90.5 0s-25 65.5 0 90.5L106.5 437c48 48 113.1 75 181 75H296h8c1.5 0 3-.1 4.5-.4c91.7-6.2 165-79.4 171.1-171.1c.3-1.5 .4-3 .4-4.5V160c0-35.3-28.7-64-64-64c-5.5 0-10.9 .7-16 2V96c0-35.3-28.7-64-64-64c-7.9 0-15.4 1.4-22.4 4C303.2 14.7 281.3 0 256 0zM240 96.1c0 0 0-.1 0-.1V64c0-8.8 7.2-16 16-16s16 7.2 16 16V95.9c0 0 0 .1 0 .1V232c0 13.3 10.7 24 24 24s24-10.7 24-24V96c0 0 0 0 0-.1c0-8.8 7.2-16 16-16s16 7.2 16 16v55.9c0 0 0 .1 0 .1v80c0 13.3 10.7 24 24 24s24-10.7 24-24V160.1c0 0 0-.1 0-.1c0-8.8 7.2-16 16-16s16 7.2 16 16V332.9c-.1 .6-.1 1.3-.2 1.9c-3.4 69.7-59.3 125.6-129 129c-.6 0-1.3 .1-1.9 .2H296h-8.5c-55.2 0-108.1-21.9-147.1-60.9L52.7 315.3c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L119 336.4c6.9 6.9 17.2 8.9 26.2 5.2s14.8-12.5 14.8-22.2V96c0-8.8 7.2-16 16-16c8.8 0 16 7.1 16 15.9V232c0 13.3 10.7 24 24 24s24-10.7 24-24V96.1z"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></symbol>
+
+    </svg>
+
     <header class="hero">
         <div class="hero-container">
             <div class="hero-badge notranslate">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> HIAND Guide
+                <svg class="i" aria-hidden="true"><use href="#i-wand-magic-sparkles"></use></svg> HIAND Guide
             </div>
             <div class="profile-img-wrapper">
                 <img src="profile.jpeg" id="actorPhoto" alt="李周安 演员" class="profile-img" onerror="this.onerror=null; this.src='https://placehold.co/200x200/182026/10b981?text=%EC%9D%B4%EC%A3%BC%EC%95%88';">
@@ -1118,19 +1510,19 @@
     <div class="nav-wrapper">
         <nav>
             <button class="tab-btn active" onclick="switchTab('profile', this)">
-                <i class="fa-solid fa-user"></i> 演员简介
+                <svg class="i" aria-hidden="true"><use href="#i-user"></use></svg> 演员简介
             </button>
             <button class="tab-btn" onclick="switchTab('faq', this)">
-                <i class="fa-solid fa-comments"></i> HIAND 问答
+                <svg class="i" aria-hidden="true"><use href="#i-comments"></use></svg> HIAND 问答
             </button>
             <button class="tab-btn" onclick="switchTab('photos', this)">
-                <i class="fa-solid fa-image"></i> 照片下载
+                <svg class="i" aria-hidden="true"><use href="#i-image"></use></svg> 照片下载
             </button>
             <button class="tab-btn" onclick="switchTab('works', this)">
-                <i class="fa-solid fa-clapperboard"></i> 出演作品
+                <svg class="i" aria-hidden="true"><use href="#i-clapperboard"></use></svg> 出演作品
             </button>
             <button class="tab-btn" onclick="switchTab('videos', this)">
-                <i class="fa-brands fa-youtube"></i> 推荐内容
+                <svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 推荐内容
             </button>
         </nav>
     </div>
@@ -1139,50 +1531,50 @@
         <div id="profile" class="tab-content active">
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-address-card"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-address-card"></use></svg>
                     <h2>基本简介</h2>
                 </div>
                 <div class="info-grid">
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-signature"></i> 汉字 / 英文</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-signature"></use></svg> 汉字 / 英文</div>
                         <div class="info-value"><span class="notranslate">李周按 / Lee Joo Ahn</span><br>
                             <span style="font-size: 0.82rem; color: #94a3b8; font-weight: normal;">寓意“周周到到地生活”</span>
                         </div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-cake-candles"></i> 出生日期</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-cake-candles"></use></svg> 出生日期</div>
                         <div class="info-value">1996年1月24日</div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-ruler-vertical"></i> 身高 / 血型</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-ruler-vertical"></use></svg> 身高 / 血型</div>
                         <div class="info-value">183.9cm / A型</div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-regular fa-hand"></i> 手的大小</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-hand"></use></svg> 手的大小</div>
                         <div class="info-value">约20cm
                             <span style="font-size: 0.82rem; color: #94a3b8; font-weight: normal;">右撇子</span>
                         </div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-glasses"></i> 视力</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-glasses"></use></svg> 视力</div>
                         <div class="info-value">左 2.0 | 右 1.3</div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-film"></i> 出道作品</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-film"></use></svg> 出道作品</div>
                         <div class="info-value">2018年 <span class="notranslate">JTBC《SKY Castle 天空之城》</span>（饰 李东民）</div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-calendar-days"></i> 出道日</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"></use></svg> 出道日</div>
                         <div class="info-value">2018年11月23日</div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-location-dot"></i> 故乡</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-location-dot"></use></svg> 故乡</div>
                         <div class="info-value">梁山<br>
                             <span style="font-size: 0.82rem; color: #94a3b8; font-weight: normal;">18岁时为学表演转学至蔚山</span>
                         </div>
                     </div>
                     <div class="info-box">
-                        <div class="info-label"><i class="fa-solid fa-graduation-cap"></i> 学历</div>
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-graduation-cap"></use></svg> 学历</div>
                         <div class="info-value">檀国大学 表演电影学部</div>
                     </div>
                 </div>
@@ -1190,13 +1582,13 @@
             <!-- 生活方式 & 偏好指南 -->
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-heart"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-heart"></use></svg>
                     <h2>生活方式 &amp; 偏好指南</h2>
                 </div>
                 <div class="lifestyle-section">
                     
                     <div class="lifestyle-group">
-                        <div class="group-title"><i class="fa-solid fa-dumbbell"></i> 兴趣 &amp; 特长</div>
+                        <div class="group-title"><svg class="i" aria-hidden="true"><use href="#i-dumbbell"></use></svg> 兴趣 &amp; 特长</div>
                         <div class="pill-container">
                             <span class="pill-badge">🏋️ 健身</span>
                             <span class="pill-badge">🤸 杂技</span>
@@ -1206,7 +1598,7 @@
                         </div>
                     </div>
                     <div class="lifestyle-group">
-                        <div class="group-title"><i class="fa-solid fa-mobile-screen"></i> 电子设备 &amp; 相机</div>
+                        <div class="group-title"><svg class="i" aria-hidden="true"><use href="#i-mobile-screen"></use></svg> 电子设备 &amp; 相机</div>
                         <div class="pill-container">
                             <span class="pill-badge">📱 <strong>iPhone 13 粉色</strong>（电池效率 76%）</span>
                             <span class="pill-badge">🎧 Bang &amp; Olufsen 耳机</span>
@@ -1216,7 +1608,7 @@
                         </div>
                     </div>
                     <div class="lifestyle-group">
-                        <div class="group-title"><i class="fa-solid fa-utensils"></i> 食物 &amp; 甜点偏好</div>
+                        <div class="group-title"><svg class="i" aria-hidden="true"><use href="#i-utensils"></use></svg> 食物 &amp; 甜点偏好</div>
                         <div class="pill-container">
                             <span class="pill-badge">🥟 <strong>最爱：饺子！</strong>（不限蒸饺种类 / 最多30个）</span>
                             <span class="pill-badge">☕ 冰美式</span>
@@ -1227,7 +1619,7 @@
                             <span class="pill-badge" style="border-color: rgba(239,68,68,0.4); color: #fca5a5;">🚫 蚕蛹（唯一不能吃的）</span>
                         </div>
                         <div class="pill-list-clean">
-                            <div class="group-title"><i class="fa-solid fa-utensils"></i> 更偏好的饮食口味</div>
+                            <div class="group-title"><svg class="i" aria-hidden="true"><use href="#i-utensils"></use></svg> 更偏好的饮食口味</div>
                             <span class="pill-badge">
                                 🥟 <b>煎饺⭐</b> vs 点心<br>
                                 🍽️ 炸猪排：<b>黄芥末⭐</b> vs 山葵<br>
@@ -1240,7 +1632,7 @@
                         </div>
                     </div>
                     <div class="lifestyle-group">
-                        <div class="group-title"><i class="fa-solid fa-spray-can"></i> 香水</div>
+                        <div class="group-title"><svg class="i" aria-hidden="true"><use href="#i-spray-can"></use></svg> 香水</div>
                         <div class="pill-container">
                             <span class="pill-badge">✨ <span class="notranslate">Diptyque Do Son（蒂普提克 杜桑）</span></span>
                             <span class="pill-badge">✨ <span class="notranslate">Le Labo Santal 33（勒莱柏 檀香33）</span></span>
@@ -1248,7 +1640,7 @@
                         </div>
                     </div>
                     <div class="lifestyle-group lifestyle-group-clean">
-                        <div class="group-title"><i class="fa-solid fa-layer-group"></i> 其他 &amp; 特别事项</div>
+                        <div class="group-title"><svg class="i" aria-hidden="true"><use href="#i-layer-group"></use></svg> 其他 &amp; 特别事项</div>
                         <div class="pill-container">
                             <span class="pill-badge">🍜 本身不太喜欢拉面，但拌面吃得比谁都快</span>
                             <span class="pill-badge">🍪 从没自己花钱买过零食（但放在眼前就会吃）</span>
@@ -1266,7 +1658,7 @@
         <div id="faq" class="tab-content">
             <div class="special-card">
                 <h3 class="tip-title">
-                    <i class="fa-solid fa-bell"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-bell"></use></svg>
                     <span class="tip-title-text">HIAND 核心文化：“<span class="notranslate">주안시（周安时）</span>”是什么？</span>
                 </h3>
                 <p class="tip-text">
@@ -1278,33 +1670,33 @@
                 </div>
             </div>
             <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
+                <svg class="i" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg>
                 <input type="text" id="faqSearch" oninput="filterFAQ()" placeholder="搜索好奇的关键词（粉丝名、眼镜等）">
             </div>
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-circle-question fa-solid"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-circle-question"></use></svg>
                     <h2>常见问题（FAQ）</h2>
                 </div>
                 <div class="faq-list" id="faqList">
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 有字数限制或消息发送次数限制吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">一次最多可连续发送7条，存在字数限制。<br>字数会随着加入天数增加！<br>• 1~49天：50字<br>• 50~99天：100字<br>• 100~199天：150字<br>• 200~299天：200字<br>• 300~399天：300字<br>• 400~499天：400字<br>• 500天以上：500字</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 周安nim晚上不睡觉吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">是的！周安nim在粉丝中是著名的<b>“短睡眠者（Short Sleeper）”</b>。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 粉丝们值得了解的趣事！</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">• 发型：长发和短发没有特别偏好，会根据作品角色调整。
 - 大学：充满热情地考了4次才进入檀国大学。
@@ -1315,14 +1707,14 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 有官方粉丝昵称（爱称）吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">2026年11月24日起，官方粉丝名正式确定为<b>“<span class="notranslate">좐망대（周安展望台）</span>”</b>！写出来是<span class="notranslate">좐망대</span>，念起来介于<span class="notranslate">좐망대</span>和<span class="notranslate">잔망대</span>之间~<br>在官方粉丝名确定之前，粉丝们被称为<b>“<span class="notranslate">좐득이（周安粉）</span>”</b>或<b>“<span class="notranslate">좐걸（周安girl）</span>”</b>！<br>（顺带一提，以前拍摄结束后他自己想过并提议过“<span class="notranslate">D-14（디폴틴）</span>”这个名字 😄）</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. “<span class="notranslate">용아맥 &amp; 똥모다치（龙山IMAX &amp; 屎友）</span>”事件是什么？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">和朋友约好一起去龙山IMAX看《奥德赛》，说“不管谁抢到好座位，另一个人坐烂座位也要一起去”，经过几次尝试终于用取消票抢到了<b>J排好座位</b>！
 一起去的朋友抢票失败，成了“烂座位朋友”，最近在日本旅行时又因为拍照拍得不好，最终得到了<b>“<span class="notranslate">똥모다치（屎友，屎+朋友）</span>”</b>的外号。</div></div>
@@ -1330,7 +1722,7 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 周安nim肚子上的疤痕是怎么来的？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">是20多岁时为健康恶化的母亲做肝移植手术留下的疤痕。
                             ※ 该内容在<b>《全知干预视角》</b>中也可以确认。<a href="https://youtu.be/3QfLklBugnA?si=YFQVAWOT7LZeJ9RC" target="_blank" rel="noopener noreferrer" style="color: var(--accent-green); text-decoration: underline;">[观看《全知干预视角》视频]</a>
@@ -1339,14 +1731,14 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 视力双眼2.0 / 1.3这么好，为什么还戴眼镜？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">为了保护眼睛以及使用智能设备时<b>防蓝光</b>而佩戴。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 相信八字/鬼神吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">属于胆子大的类型，据说“完全不”相信八字/鬼神。</div></div>
                     </div>
@@ -1354,7 +1746,7 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 听歌用什么App？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">订阅了YouTube Premium，音乐主要在YouTube上听。</div></div>
                     </div>
@@ -1362,35 +1754,35 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 喜欢玩游戏或看体育比赛吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">完全不玩游戏，也不看体育比赛。<br>但是，据说喜欢看<b>YouTube <span class="notranslate">혜안</span>（惠安）</b>和<b><span class="notranslate">우주하마</span>（宇宙河马）</b>当“下饭视频”！</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 怎么购物？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">最常用<b>Coupang（火箭配送，Wow会员）</b>。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 除了日语还会其他语言吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner"><b>英语</b>能听懂一些，<b>其他外语</b>不会。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 了解网络流行语或梗吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">大部分都不知道。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 能分享一下唇部护理方法吗？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">没有特别的唇部护理，但<b>睡前会涂润唇膏</b>，这是在HIAND提到过的！
                             在HIAND上传的润唇膏种类有“<span class="notranslate">La Bruket润唇膏、Himalaya、Le Labo、Chanel、Neutrogena Daily、Nutsgerin</span>”，也可以在图片标签页中查看。</div></div>
@@ -1398,14 +1790,14 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 停车券故事是什么？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">去上钢琴课时，为了停车需要在3点抢停车券，但他总是忘记这件事，于是拜托<span class="notranslate">좐망대（周安展望台）</span>们提醒他不要忘记的事件（？）。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 想知道戒指尺寸！</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner"><b>10~11号</b>。
                         （以26.10.27回复为准）→ 左手无名指11号（5.3cm），拇指17号</div></div>
@@ -1413,7 +1805,7 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. “<span class="notranslate">이주앙（李周昂）</span>”事件是什么？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">把HIAND名字从<span class="notranslate">이주안（李周安）</span>改成<span class="notranslate">이좐（李周安/좐）</span>nim后被抢走了名字，变成了<span class="notranslate">이주앙（李周昂）</span>的事件。
                         通过公司向HIAND相关人士请求后，好不容易才改回<span class="notranslate">이주안（李周安）</span>。</div></div>
@@ -1421,14 +1813,14 @@
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 好奇正在使用的加湿器！</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">AirMade 加热式自动清洗 The Great 加湿器 2.0。</div></div>
                     </div>
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. Instagram 账号为什么取名叫 in_2_weeks？</span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">“<span class="notranslate">2주안（2周安）</span>”其实来自 <span class="notranslate">within 2 weeks</span>，但我的账号名是 <span class="notranslate">in_2_weeks</span>。各位 <span class="notranslate">with in_2_weeks</span>、粉丝们 <span class="notranslate">in 2 weeks</span>，大家一起才凑成了“<span class="notranslate">2주안</span>”——当时其实也没太想明白，就凭直觉这么定了，之后再给它赋予了意义。</div></div>
                     </div>
@@ -1440,77 +1832,23 @@
         <div id="photos" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-download"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-download"></use></svg>
                     <h2>照片库</h2>
                 </div>
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.8rem;">
                     HIAND图片上传空间。
                 </p>
-                <div class="gallery-grid">
-                    <figure class="photo-card">
-                        <div class="photo-media">
-                            <img src="photo1-web.jpg" width="900" height="1200" alt="周安 崇拜" loading="lazy" decoding="async" onerror="this.closest('.photo-card').classList.add('is-missing');">
-                            <div class="photo-fallback" aria-hidden="true">
-                                <i class="fa-regular fa-image"></i>
-                                <span>图片加载失败<br>可点下方按钮下载原图</span>
-                            </div>
-                        </div>
-                        <figcaption class="photo-meta">
-                            <span class="photo-name notranslate">주안 추앙（周安 崇拜）</span>
-                            <a class="photo-download" href="photo1.jpg" download="주안추앙.jpg"><i class="fa-solid fa-download"></i> 下载</a>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="photo-card">
-                        <div class="photo-media">
-                            <img src="photo2-web.jpg" width="900" height="1257" alt="哎呀 风" loading="lazy" decoding="async" onerror="this.closest('.photo-card').classList.add('is-missing');">
-                            <div class="photo-fallback" aria-hidden="true">
-                                <i class="fa-regular fa-image"></i>
-                                <span>图片加载失败<br>可点下方按钮下载原图</span>
-                            </div>
-                        </div>
-                        <figcaption class="photo-meta">
-                            <span class="photo-name">哎呀 风</span>
-                            <a class="photo-download" href="photo2.jpg" download="어이쿠 바람.jpg"><i class="fa-solid fa-download"></i> 下载</a>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="photo-card">
-                        <div class="photo-media">
-                            <img src="photo3-web.jpg" width="900" height="1172" alt="润唇膏合集" loading="lazy" decoding="async" onerror="this.closest('.photo-card').classList.add('is-missing');">
-                            <div class="photo-fallback" aria-hidden="true">
-                                <i class="fa-regular fa-image"></i>
-                                <span>图片加载失败<br>可点下方按钮下载原图</span>
-                            </div>
-                        </div>
-                        <figcaption class="photo-meta">
-                            <span class="photo-name">润唇膏合集</span>
-                            <a class="photo-download" href="photo3.jpeg" download="립밤 모음집.jpg"><i class="fa-solid fa-download"></i> 下载</a>
-                        </figcaption>
-                    </figure>
-
-                    <div class="gallery-card">
-                        <i class="fa-regular fa-image"></i>
-                        <span>准备中的画廊</span>
-                    </div>
-                    <div class="gallery-card">
-                        <i class="fa-regular fa-image"></i>
-                        <span>准备中的画廊</span>
-                    </div>
-
-                    <div class="gallery-card">
-                        <i class="fa-regular fa-image"></i>
-                        <span>准备中的画廊</span>
-                    </div>
-
+                <div class="album-grid" id="albumGrid">
+                    <!-- 相册卡片由页面底部脚本渲染，数据见 GALLERY_ALBUMS -->
                 </div>
+                <p class="gallery-hint">点开相册浏览全部照片，长按照片可保存原图。</p>
             </div>
         </div>
         <!-- 标签页 4: 出演作品 -->
         <div id="works" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-tv"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-tv"></use></svg>
                     <h2>电视剧作品</h2>
                 </div>
                 <div class="table-container">
@@ -1540,7 +1878,7 @@
             </div>
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-headset"></i>
+                    <svg class="i" aria-hidden="true"><use href="#i-headset"></use></svg>
                     <h2>综艺及教养节目</h2>
                 </div>
                 <div class="table-container">
@@ -1567,37 +1905,46 @@
         <div id="videos" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-hand-point-up" style="color: #ffdd00;"></i>
+                    <svg class="i" style="color: #ffdd00;" aria-hidden="true"><use href="#i-hand-point-up"></use></svg>
                     <h2>入坑初期推荐观看</h2>
                 </div>
+
+                <p class="video-note">此处保留YouTube视频，因地区限制，需要🪜才能打开。</p>
                 
                 <div class="video-card-list">
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-solid fa-book" style="color: #10b981"></i> 1. 树维基</div>
+                        <div class="video-title"><svg class="i" style="color: #10b981" aria-hidden="true"><use href="#i-book"></use></svg> 1. 树维基</div>
                         <div class="video-links">
                             <a href="https://namu.wiki/w/%EC%9D%B4%EC%A3%BC%EC%95%88" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-link"></i> 前往树维基</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-link"></use></svg> 前往树维基</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 2. 官方粉丝名公开</div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 2. 官方粉丝名公开</div>
                         <div class="video-links">
                             <a href="https://youtu.be/PUjXVQAKvIY?si=BZgRzogdTlDbRXCr" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-play"></i> 官方粉丝名公开视频</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 官方粉丝名公开视频</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 3. 50问50答 <span class="notranslate">Interview</span></div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 3. 50问50答 <span class="notranslate">Interview</span></div>
                         <div class="video-links">
                             <a href="https://youtu.be/ZSYK7FRd5bo?si=UL1qn3KgN-iLj8Wi" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-play"></i> 观看采访</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 观看采访</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 4. 随便问吧</div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 4. 随便问吧</div>
                         <div class="video-links">
                             <a href="https://youtu.be/9Zfw4znAwjo?si=SFZq0BaHQGuX704_" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-play"></i> Q&amp;A 视频</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> Q&amp;A 视频</a>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-book-open"></use></svg> 5. <span class="notranslate">주안백과</span>（周安百科）</div>
+                        <div class="video-links">
+                            <a href="https://jooahnbaekgwa.pages.dev/" target="_blank" class="video-btn">
+                                <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right-from-square"></use></svg> 打开资料站</a>
                         </div>
                     </div>
                 </div>
@@ -1605,94 +1952,171 @@
             
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-brands fa-youtube" style="color: #ef4444;"></i>
+                    <svg class="i" style="color: #ef4444;" aria-hidden="true"><use href="#i-youtube"></use></svg>
                     <h2>推荐视频合集</h2>
                 </div>
                 
                 <div class="video-card-list">
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 1. <span class="notranslate">全知干预视角</span></div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 1. <span class="notranslate">全知干预视角</span></div>
                         <div class="video-links">
-                            <a href="https://youtu.be/1dVbP_m11Yg?si=azaTzAHfZjaZR0Ln" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 片段 1</a>
-                            <a href="https://youtu.be/3QfLklBugnA?si=zcXPKAztGf7DziVo" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 片段 2</a>
-                            <a href="https://youtu.be/IcOIcdRp-h8?si=QEn1NTCJnQoaC535" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 片段 3</a>
-                            <a href="https://youtu.be/1B-y4DzTWiQ?si=q3eHNo9bf1wTuiC8" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 片段 4</a>
+                            <a href="https://youtu.be/1dVbP_m11Yg?si=azaTzAHfZjaZR0Ln" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段 1</a>
+                            <a href="https://youtu.be/3QfLklBugnA?si=zcXPKAztGf7DziVo" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段 2</a>
+                            <a href="https://youtu.be/IcOIcdRp-h8?si=QEn1NTCJnQoaC535" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段 3</a>
+                            <a href="https://youtu.be/1B-y4DzTWiQ?si=q3eHNo9bf1wTuiC8" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段 4</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 2. <span class="notranslate">魔法灯</span></div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 2. <span class="notranslate">魔法灯</span></div>
                         <div class="video-links">
-                            <a href="https://youtube.com/@kontorage?si=RRMYecRCHUQH4r5d" target="_blank" class="video-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> 前往官方频道</a>
+                            <a href="https://youtube.com/@kontorage?si=RRMYecRCHUQH4r5d" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right-from-square"></use></svg> 前往官方频道</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 3. <span class="notranslate">惊人的星期六</span></div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 3. <span class="notranslate">惊人的星期六</span></div>
                         <div class="video-links">
-                            <a href="https://youtu.be/9bjckVmiNfY?si=C5MHBmhALqUvdXcs" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 片段 1</a>
-                            <a href="https://youtu.be/nvvQ9BU9K_8?si=Y1We-3g1hiXTklGd" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 片段 2</a>
+                            <a href="https://youtu.be/9bjckVmiNfY?si=C5MHBmhALqUvdXcs" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段 1</a>
+                            <a href="https://youtu.be/nvvQ9BU9K_8?si=Y1We-3g1hiXTklGd" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段 2</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 4. <span class="notranslate">洪锡天的宝石盒</span></div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 4. <span class="notranslate">洪锡天的宝石盒</span></div>
                         <div class="video-links">
-                            <a href="https://youtu.be/uBBjFQvByrE?si=3FjMFDhv4hGKQ-Fh" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 观看视频</a>
+                            <a href="https://youtu.be/uBBjFQvByrE?si=3FjMFDhv4hGKQ-Fh" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 观看视频</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-brands fa-youtube"></i> 5. <span class="notranslate">험난희</span></div>
+                        <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 5. <span class="notranslate">험난희</span></div>
                         <div class="video-links">
-                            <a href="https://youtu.be/iFH0X9CydU4?si=eV_mKATtsH-oiTUR" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 观看视频</a>
+                            <a href="https://youtu.be/iFH0X9CydU4?si=eV_mKATtsH-oiTUR" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 观看视频</a>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-video" style="color: #718bf5"></i>
+                    <svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg>
                     <h2>幕后视频</h2>
                 </div>
                 
                 <div class="video-card-list">
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-solid fa-video" style="color: #718bf5"></i> 1. <span class="notranslate">不是你的恋爱</span> 制作花絮</div>
+                        <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 1. <span class="notranslate">不是你的恋爱</span> 制作花絮</div>
                         <div class="video-links">
-                            <a href="https://youtu.be/9GH544F9NS0?si=3DvuGwqfBKB923R8" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 制作发布会</a>
-                            <a href="https://youtu.be/ms03Yt9R7RY?si=psaqaBAW30rHQe63" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 海报拍摄</a>
-                            <a href="https://youtu.be/Bfgwwcf1yh4?si=iqf1ntfIVWaYRyaO" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 剧本围读</a>
-                            <a href="https://youtu.be/bz42ooHXurI?si=ZwHMU3Yc7W2rSSig" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第1-2集</a>
-                            <a href="https://youtu.be/ACWcmFdoooI?si=3H-MxF9jY6kDoGQZ" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第3-4集</a>
-                            <a href="https://youtu.be/SeHektPyL68?si=7BwvE3UIVemKYb4y" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第5-6集</a>
-                            <a href="https://youtu.be/Gsyp5t7knOE?si=K0JVm40LnX7CDlpV" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第7-8集</a>
-                            <a href="https://youtu.be/kdM4XdCROcA?si=0GnsV-9fffBlhkBx" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第9-10集</a>
-                            <a href="https://youtu.be/MDc6FTxeP2g?si=Y6sfdbg7qYSTfczL" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第11-12集</a>
-                            <a href="https://youtu.be/nUBoEqIY1HU?si=pHC-pfox0xey5mo_" target="_blank" class="video-btn"><i class="fa-solid fa-play"></i> 第13-14集</a>
+                            <a href="https://youtu.be/9GH544F9NS0?si=3DvuGwqfBKB923R8" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 制作发布会</a>
+                            <a href="https://youtu.be/ms03Yt9R7RY?si=psaqaBAW30rHQe63" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 海报拍摄</a>
+                            <a href="https://youtu.be/Bfgwwcf1yh4?si=iqf1ntfIVWaYRyaO" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 剧本围读</a>
+                            <a href="https://youtu.be/bz42ooHXurI?si=ZwHMU3Yc7W2rSSig" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第1-2集</a>
+                            <a href="https://youtu.be/ACWcmFdoooI?si=3H-MxF9jY6kDoGQZ" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第3-4集</a>
+                            <a href="https://youtu.be/SeHektPyL68?si=7BwvE3UIVemKYb4y" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5-6集</a>
+                            <a href="https://youtu.be/Gsyp5t7knOE?si=K0JVm40LnX7CDlpV" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第7-8集</a>
+                            <a href="https://youtu.be/kdM4XdCROcA?si=0GnsV-9fffBlhkBx" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9-10集</a>
+                            <a href="https://youtu.be/MDc6FTxeP2g?si=Y6sfdbg7qYSTfczL" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第11-12集</a>
+                            <a href="https://youtu.be/nUBoEqIY1HU?si=pHC-pfox0xey5mo_" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第13-14集</a>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 2. <span class="notranslate">不是你的恋爱</span> 剧集片段</div>
+                        <div class="video-links" id="more-nmd" hidden>
+                            <a href="https://www.youtube.com/watch?v=v1M1h34SOn0" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第2集 联系美道</a>
+                            <a href="https://www.youtube.com/watch?v=yZJidFLfcPM" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第2集 对峙</a>
+                            <a href="https://www.youtube.com/watch?v=iclN4Zkvtco" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第2集 道歉</a>
+                            <a href="https://www.youtube.com/watch?v=ck4KesysqPw" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第3集 谈判</a>
+                            <a href="https://www.youtube.com/watch?v=B8o4Lk8-ir0" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第3集 生气</a>
+                            <a href="https://www.youtube.com/watch?v=Dy0nLdE1HB8" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第4集 饭局被搅</a>
+                            <a href="https://www.youtube.com/watch?v=bhTTvROClP8" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第4集 导演回归</a>
+                            <a href="https://www.youtube.com/watch?v=Yt1cBf1Bf48" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第4集 苦恼</a>
+                            <a href="https://www.youtube.com/watch?v=Oh_oWMRxJCQ" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第4集 精彩片段</a>
+                            <a href="https://www.youtube.com/shorts/KKCszQrQnrc" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 泰胜×美道 竖屏</a>
+                            <a href="https://www.youtube.com/shorts/wi5w56kPjq4" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 四格竖屏</a>
+                            <a href="https://www.youtube.com/watch?v=bBiYLZsy-3w" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5集 离开</a>
+                            <a href="https://www.youtube.com/watch?v=HOw_5PCMOvw" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5集 露额头</a>
+                            <a href="https://www.youtube.com/watch?v=HtkkSf_K3lk" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5集 再次找来</a>
+                            <a href="https://www.youtube.com/watch?v=n6ArxB0W1PE" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5集 吻戏</a>
+                            <a href="https://www.youtube.com/watch?v=OUkRGvqUbdw" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5集 精彩片段</a>
+                            <a href="https://www.youtube.com/watch?v=RM2IMJWpGs8" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第6集 醉酒</a>
+                            <a href="https://www.youtube.com/watch?v=7bcLTAQLTdI" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第6集 约人玩</a>
+                            <a href="https://www.youtube.com/watch?v=aDAHVxm64vU" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第6集 被抛弃危机</a>
+                            <a href="https://www.youtube.com/watch?v=aSTDaYJvmCM" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第6集 代驾</a>
+                            <a href="https://www.youtube.com/watch?v=nFVvJ3SH4xs" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第6集 精彩片段</a>
+                            <a href="https://www.youtube.com/shorts/EjMR40nKKs0" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 演技挑战</a>
+                            <a href="https://www.youtube.com/watch?v=qAEDqXz94VI" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第7集 拒绝作证</a>
+                            <a href="https://www.youtube.com/watch?v=pW8wU8PpERs" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第7集 精彩片段</a>
+                            <a href="https://www.youtube.com/watch?v=6io36mHzYbg" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第8集 一个月提议</a>
+                            <a href="https://www.youtube.com/watch?v=392dwK65c8E" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第8集 精彩片段</a>
+                            <a href="https://www.youtube.com/watch?v=ZRx9WzuiN0Q" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9集 不幸起点</a>
+                            <a href="https://www.youtube.com/watch?v=zyfbbBmw-Nk" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9集 联系千伊瑟</a>
+                            <a href="https://www.youtube.com/watch?v=5U0lb9VEcJU" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第10集 痛哭</a>
+                            <a href="https://www.youtube.com/watch?v=DIY3vYS-jO0" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第10集 秘密</a>
+                            <a href="https://www.youtube.com/watch?v=o_PT33OUQLI" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第10集 护住</a>
+                            <a href="https://www.youtube.com/watch?v=3rE_tY1RPJk" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第10集 精彩片段</a>
+                            <a href="https://www.youtube.com/watch?v=uvW5nDzXgBs" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 片段合集</a>
+                            <a href="https://www.youtube.com/watch?v=-QauVf9TOXY" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 拍摄现场幕后 1部</a>
+                        </div>
+                        <button class="video-toggle" type="button" data-more="more-nmd" data-total="34" aria-expanded="false" aria-controls="more-nmd">展开全部 34 个 ↓</button>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 3. 给你梦想</div>
+                        <div class="video-links" id="more-gdd" hidden>
+                            <a href="https://www.youtube.com/watch?v=eIF8nhm-pQs" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9集 抢先看</a>
+                            <a href="https://www.youtube.com/watch?v=zzeuV6xSXSM" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9集 精彩片段</a>
+                            <a href="https://www.youtube.com/watch?v=jDsyIEK8RLg" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9集 嫉妒金成武</a>
+                            <a href="https://www.youtube.com/watch?v=x9dE2E-tT7I" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9集 金成武片段</a>
+                            <a href="https://www.youtube.com/shorts/hwJyi4tzBNg" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 幕后 短视频</a>
+                            <a href="https://www.youtube.com/watch?v=WHJk4DYa69U" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第9-10集 幕后</a>
+                        </div>
+                        <button class="video-toggle" type="button" data-more="more-gdd" data-total="6" aria-expanded="false" aria-controls="more-gdd">展开全部 6 个 ↓</button>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 4. 暴君的厨师</div>
+                        <div class="video-links" id="more-pgs" hidden>
+                            <a href="https://www.youtube.com/watch?v=q26Z7zsXQNM" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第3集 首次登场</a>
+                            <a href="https://www.youtube.com/shorts/JfuCJKPBoPQ" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 救下吉金</a>
+                            <a href="https://www.youtube.com/watch?v=392BAG53Y14" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第5集 秘密</a>
+                            <a href="https://www.youtube.com/shorts/TilejBXrH6U" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 注视着智英</a>
+                            <a href="https://www.youtube.com/shorts/Z4HTtVp7LwU" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 笑容片段</a>
+                            <a href="https://www.youtube.com/watch?v=e3rlQfyQbQo" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 迷你Q&amp;A</a>
+                            <a href="https://www.youtube.com/watch?v=EE4Zq3kRKmA" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 第10集 间谍宫女</a>
+                            <a href="https://www.youtube.com/shorts/4DDjrPvGL-M" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 大结局 抢先看</a>
+                            <a href="https://www.youtube.com/watch?v=A27z-DGTMA0" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 大结局 片段</a>
+                            <a href="https://www.youtube.com/shorts/Or7JsakJPiA" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 大结局 复仇</a>
+                            <a href="https://www.youtube.com/watch?v=bfDVylpSbC0" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 拍摄幕后</a>
+                            <a href="https://www.youtube.com/watch?v=ZGCCRtkoFH4" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 演员特辑</a>
+                        </div>
+                        <button class="video-toggle" type="button" data-more="more-pgs" data-total="12" aria-expanded="false" aria-controls="more-pgs">展开全部 12 个 ↓</button>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 5. <span class="notranslate">首场个人粉丝见面会</span>（东京）</div>
+                        <div class="video-links">
+                            <a href="https://www.youtube.com/watch?v=W1DHwR6VIVI" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 前一天问候</a>
+                            <a href="https://www.youtube.com/watch?v=C3mO6r2o_Kg" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 见面会幕后</a>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="card">
                 <div class="card-header">
-                    <i class="fa-solid fa-image" style="color: #eb924f;"></i>
+                    <svg class="i" style="color: #eb924f;" aria-hidden="true"><use href="#i-image"></use></svg>
                     <h2>画报</h2>
                 </div>
                 
                 <div class="video-card-list">
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-solid fa-image" style="color: #eb924f;"></i> <span class="notranslate">COSMOPOLITAN</span> 26.11.18</div>
+                        <div class="video-title"><svg class="i" style="color: #eb924f;" aria-hidden="true"><use href="#i-image"></use></svg> <span class="notranslate">COSMOPOLITAN</span> 26.11.18</div>
                         <div class="video-links">
                             <a href="https://www.cosmopolitan.co.kr/article/1913206" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-link"></i> 画报</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-link"></use></svg> 画报</a>
                             <a href="https://www.cosmopolitan.co.kr/article/1913160" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-link"></i> 采访</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-link"></use></svg> 采访</a>
                         </div>
                     </div>
                     <div class="video-card">
-                        <div class="video-title"><i class="fa-solid fa-image" style="color: #eb924f;"></i> <span class="notranslate">SINGLES</span> 26.10.05</div>
+                        <div class="video-title"><svg class="i" style="color: #eb924f;" aria-hidden="true"><use href="#i-image"></use></svg> <span class="notranslate">SINGLES</span> 26.10.05</div>
                         <div class="video-links">
                             <a href="https://m.singleskorea.com/star/2026/10/721971" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-link"></i> 采访</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-link"></use></svg> 采访</a>
                             <a href="https://m.singleskorea.com/star/2026/10/721979" target="_blank" class="video-btn">
-                                <i class="fa-solid fa-link"></i> 视频</a>
+                                <svg class="i" aria-hidden="true"><use href="#i-link"></use></svg> 视频</a>
                         </div>
                     </div>
                 </div>
@@ -1776,7 +2200,7 @@
                 
     <!-- 意见发送按钮 -->
     <button id="feedbackButton" type="button" aria-label="发送意见">
-        <i class="fa-solid fa-comment-dots"></i>
+        <svg class="i" aria-hidden="true"><use href="#i-comment-dots"></use></svg>
     </button>
     <!-- 意见填写窗口 -->
     <div id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
@@ -2008,6 +2432,571 @@
             }
         })();
     </script>
-        
+
+    <!-- 相册内页 / 大图查看 / 长按菜单 -->
+    <div class="album-sheet" id="albumSheet" role="dialog" aria-modal="true" aria-label="相册" aria-hidden="true">
+        <div class="album-sheet-head">
+            <button type="button" id="albumBack" aria-label="返回">←</button>
+            <div>
+                <div class="album-sheet-title" id="albumSheetTitle"></div>
+                <div class="album-sheet-sub" id="albumSheetSub"></div>
+            </div>
+        </div>
+        <div class="album-photo-grid" id="albumPhotoGrid"></div>
+    </div>
+
+    <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="查看照片" aria-hidden="true">
+        <div class="viewer-bar">
+            <span id="viewerCounter">1 / 1</span>
+            <button type="button" id="viewerClose" aria-label="关闭">✕</button>
+        </div>
+        <div class="viewer-stage" id="viewerStage">
+            <div class="viewer-track" id="viewerTrack"></div>
+        </div>
+        <div class="viewer-actions">
+            <p class="viewer-hint">微信里长按照片，可直接「保存图片」到相册</p>
+            <a class="viewer-download" id="viewerDownload" href="#" download><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg> 下载原图</a>
+        </div>
+    </div>
+
+    <div class="action-sheet" id="actionSheet" role="dialog" aria-modal="true" aria-label="照片操作">
+        <button type="button" id="actionDownload"><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg> 下载</button>
+        <button type="button" id="actionCancel" class="action-cancel">取消</button>
+    </div>
+
+    <script>
+    (function () {
+        /* ===== 相册数据：以后加相册在这里加一项即可 ===== */
+        var GALLERY_ALBUMS = [
+            {
+                id: "photo1",
+                title: "주안 추앙（周安 崇拜）",
+                photos: [
+                    { src: "thumbs/photo1.jpg", file: "photo1.jpg", name: "주안추앙.jpg" }
+                ]
+            },
+            {
+                id: "photo2",
+                title: "哎呀 风",
+                photos: [
+                    { src: "thumbs/photo2.jpg", file: "photo2.jpg", name: "어이쿠 바람.jpg" }
+                ]
+            },
+            {
+                id: "photo3",
+                title: "润唇膏合集",
+                photos: [
+                    { src: "thumbs/photo3.jpg", file: "photo3.jpeg", name: "립밤 모음집.jpg" }
+                ]
+            },
+            {
+                id: "gallery4",
+                title: "周安幼年体",
+                photos: (function () {
+                    var list = [];
+                    for (var n = 3887; n <= 3904; n++) {
+                        list.push({
+                            src: "thumbs/g4_" + n + ".jpg",
+                            file: "gallery4/IMG_" + n + ".JPG",
+                            name: "이주안_" + n + ".JPG"
+                        });
+                    }
+                    return list;
+                })()
+            },
+            {
+                id: "gallery5",
+                title: "HIAND历史头像",
+                photos: [
+                    { src: "thumbs/lstx5.jpg", file: "lstx/lstx5.jpeg", name: "이주안_历史头像5.jpg" },
+                    { src: "thumbs/lstx4.jpg", file: "lstx/lstx4.JPG", name: "이주안_历史头像4.jpg" },
+                    { src: "thumbs/lstx3.jpg", file: "lstx/lstx3.JPG", name: "이주안_历史头像3.jpg" },
+                    { src: "thumbs/lstx2.jpg", file: "lstx/lstx2.JPG", name: "이주안_历史头像2.jpg" },
+                    { src: "thumbs/lstx1.jpg", file: "lstx/lstx1.jpg", name: "이주안_历史头像1.jpg" }
+                ]
+            }
+        ];
+
+        var albumGrid = document.getElementById("albumGrid");
+        var albumSheet = document.getElementById("albumSheet");
+        var albumBack = document.getElementById("albumBack");
+        var albumSheetTitle = document.getElementById("albumSheetTitle");
+        var albumSheetSub = document.getElementById("albumSheetSub");
+        var albumPhotoGrid = document.getElementById("albumPhotoGrid");
+        var photoViewer = document.getElementById("photoViewer");
+        var viewerCounter = document.getElementById("viewerCounter");
+        var viewerClose = document.getElementById("viewerClose");
+        var viewerStage = document.getElementById("viewerStage");
+        var viewerTrack = document.getElementById("viewerTrack");
+        var viewerDownload = document.getElementById("viewerDownload");
+        var actionSheet = document.getElementById("actionSheet");
+        var actionDownload = document.getElementById("actionDownload");
+        var actionCancel = document.getElementById("actionCancel");
+
+        var currentAlbum = null;
+        var currentIndex = 0;
+        var pendingPhoto = null;
+        var pressTimer = null;
+        var longPressed = false;
+
+        function lock(on) {
+            document.body.classList.toggle("modal-open", on);
+        }
+
+        function renderAlbums() {
+            var html = "";
+            GALLERY_ALBUMS.forEach(function (a) {
+                var badge = a.photos.length > 1
+                    ? '<span class="album-badge">' + a.photos.length + "</span>"
+                    : "";
+                html += '<button type="button" class="album" data-album="' + a.id + '">' +
+                    '<span class="album-cover">' +
+                    '<img src="' + a.photos[0].src + '" alt="" loading="lazy" decoding="async">' +
+                    '<span class="album-label">' + a.title + "</span>" +
+                    badge +
+                    "</span>" +
+                    "</button>";
+            });
+            /* 相册数直接用真实数量，不再补占位卡 */
+            albumGrid.innerHTML = html;
+        }
+
+        function findAlbum(id) {
+            for (var i = 0; i < GALLERY_ALBUMS.length; i++) {
+                if (GALLERY_ALBUMS[i].id === id) return GALLERY_ALBUMS[i];
+            }
+            return null;
+        }
+
+        function openAlbum(id) {
+            var album = findAlbum(id);
+            if (!album) return;
+            currentAlbum = album;
+            /* 只有一张照片的相册，直接进大图查看（P3 的效果） */
+            if (album.photos.length === 1) {
+                openViewer(0);
+                return;
+            }
+            albumSheetTitle.textContent = album.title;
+            albumSheetSub.textContent = album.photos.length + " 张照片";
+            var html = "";
+            album.photos.forEach(function (p, i) {
+                html += '<button type="button" class="album-photo" data-index="' + i + '">' +
+                    '<img src="' + p.src + '" alt="" loading="lazy" decoding="async">' +
+                    "</button>";
+            });
+            albumPhotoGrid.innerHTML = html;
+            albumSheet.classList.add("open");
+            albumSheet.setAttribute("aria-hidden", "false");
+            lock(true);
+        }
+
+        function closeAlbum() {
+            albumSheet.classList.remove("open");
+            albumSheet.setAttribute("aria-hidden", "true");
+            if (!photoViewer.classList.contains("open") && !actionSheet.classList.contains("open")) lock(false);
+        }
+
+        /* ── 大图：横向轮播，拖动时相邻照片跟着走，松手吸附 ── */
+        var slides = [];
+        var trackOffset = 0;
+        var dragOffX = 0;
+        var dragging = false;
+        var startX = 0, startY = 0, horizontal = false;
+        var dragStartTime = 0;
+        var stageW = 0;
+
+        function buildViewer() {
+            if (!currentAlbum) return;
+            var html = "";
+            currentAlbum.photos.forEach(function (p, i) {
+                html += '<div class="viewer-slide"><img alt="" data-i="' + i + '" loading="lazy" decoding="async"></div>';
+            });
+            viewerTrack.innerHTML = html;
+            slides = Array.prototype.slice.call(viewerTrack.querySelectorAll("img"));
+            ensureLoaded(currentIndex);
+        }
+
+        /* 只给当前附近几张喂 src，远处留空，滑动时随用随取 */
+        function ensureLoaded(center) {
+            if (!currentAlbum) return;
+            for (var i = center - 2; i <= center + 2; i++) {
+                if (i < 0 || i >= slides.length) continue;
+                var img = slides[i];
+                if (img && !img.getAttribute("src")) {
+                    img.src = currentAlbum.photos[i].file;
+                }
+            }
+        }
+
+        function applyTransform(px, animate) {
+            if (!stageW) stageW = viewerStage.clientWidth || 1;
+            viewerTrack.style.transition = animate ? "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+            viewerTrack.style.transform = "translate3d(" + px + "px,0,0)";
+        }
+
+        function goTo(i, animate) {
+            if (!currentAlbum) return;
+            var max = currentAlbum.photos.length - 1;
+            if (i < 0) i = 0;
+            if (i > max) i = max;
+            currentIndex = i;
+            if (zoom && zoom.s !== 1) resetZoom();
+            stageW = viewerStage.clientWidth || stageW || 1;
+            trackOffset = -i * stageW;
+            applyTransform(trackOffset, animate !== false);
+            viewerCounter.textContent = (i + 1) + " / " + currentAlbum.photos.length;
+            var p = currentAlbum.photos[i];
+            viewerDownload.href = p.file;
+            viewerDownload.setAttribute("download", p.name);
+            ensureLoaded(i);
+        }
+
+        function openViewer(index) {
+            if (!currentAlbum) return;
+            currentIndex = index;
+            buildViewer();
+            photoViewer.classList.add("open");
+            photoViewer.setAttribute("aria-hidden", "false");
+            lock(true);
+            /* 先同步定位一次（保证计数器/下载链接立刻正确），再在下一帧按真实宽度校正 */
+            goTo(index, false);
+            requestAnimationFrame(function () { goTo(index, false); });
+        }
+
+        function closeViewer() {
+            resetDismiss();
+            photoViewer.classList.remove("open");
+            photoViewer.setAttribute("aria-hidden", "true");
+            if (!albumSheet.classList.contains("open") && !actionSheet.classList.contains("open")) lock(false);
+        }
+
+        function openAction(photo) {
+            pendingPhoto = photo;
+            actionSheet.classList.add("open");
+            lock(true);
+        }
+
+        function closeAction() {
+            actionSheet.classList.remove("open");
+            if (!albumSheet.classList.contains("open") && !photoViewer.classList.contains("open")) lock(false);
+        }
+
+        /* 相册列表点击 */
+        albumGrid.addEventListener("click", function (e) {
+            var btn = e.target.closest(".album[data-album]");
+            if (!btn) return;
+            openAlbum(btn.getAttribute("data-album"));
+        });
+
+        /* 相册内照片：点击看大图（长按交给系统，微信里可直接存相册） */
+        albumPhotoGrid.addEventListener("click", function (e) {
+            var tile = e.target.closest(".album-photo");
+            if (!tile) return;
+            openViewer(parseInt(tile.getAttribute("data-index"), 10));
+        });
+
+        /* ── 大图手势：单指翻页 / 双指缩放 / 双击放大 / 放大后拖动画面 / 下滑关闭 ── */
+        var pointers = new Map();
+        var pinchState = null;
+        var panState = null;
+        var dismissState = null;
+        var zoom = { s: 1, x: 0, y: 0 };
+        var lastTapAt = 0;
+        var viewerBar = photoViewer.querySelector(".viewer-bar");
+        var viewerActions = photoViewer.querySelector(".viewer-actions");
+
+        function activeImg() { return slides[currentIndex] || null; }
+
+        function applyZoom(animate) {
+            var img = activeImg();
+            if (!img) return;
+            img.style.transition = animate ? "transform 0.22s cubic-bezier(0.22,1,0.36,1)" : "none";
+            img.style.transform = "translate3d(" + zoom.x + "px," + zoom.y + "px,0) scale(" + zoom.s + ")";
+        }
+
+        function clampZoom() {
+            var rect = viewerStage.getBoundingClientRect();
+            var maxX = Math.max(0, (rect.width * (zoom.s - 1)) / 2);
+            var maxY = Math.max(0, (rect.height * (zoom.s - 1)) / 2);
+            if (zoom.x > maxX) zoom.x = maxX;
+            if (zoom.x < -maxX) zoom.x = -maxX;
+            if (zoom.y > maxY) zoom.y = maxY;
+            if (zoom.y < -maxY) zoom.y = -maxY;
+        }
+
+        function resetZoom() {
+            zoom.s = 1;
+            zoom.x = 0;
+            zoom.y = 0;
+            slides.forEach(function (im) {
+                im.style.transition = "none";
+                im.style.transform = "";
+            });
+        }
+
+        function zoomAt(scale, clientX, clientY) {
+            var rect = viewerStage.getBoundingClientRect();
+            var px = clientX - (rect.left + rect.width / 2);
+            var py = clientY - (rect.top + rect.height / 2);
+            zoom.s = scale;
+            zoom.x = px * (1 - scale);
+            zoom.y = py * (1 - scale);
+            clampZoom();
+            applyZoom(true);
+        }
+
+        /* ── 下滑关闭：图片跟着手往下走，背景逐渐透明，松手决定关闭还是弹回 ── */
+        function applyDismiss(dy) {
+            var p = Math.min(1, dy / 340);
+            viewerStage.style.transition = "none";
+            viewerStage.style.transform = "translate3d(0," + dy + "px,0) scale(" + (1 - p * 0.18) + ")";
+            photoViewer.style.background = "rgba(0,0,0," + (1 - p * 0.85) + ")";
+            viewerBar.style.opacity = String(1 - p);
+            viewerActions.style.opacity = String(1 - p);
+        }
+
+        function resetDismiss() {
+            viewerStage.style.transition = "";
+            viewerStage.style.transform = "";
+            photoViewer.style.background = "";
+            viewerBar.style.opacity = "";
+            viewerActions.style.opacity = "";
+        }
+
+        function finishDismiss(close) {
+            dismissState = null;
+            viewerStage.style.transition = "transform 0.26s cubic-bezier(0.22,1,0.36,1)";
+            if (close) {
+                var h = viewerStage.clientHeight || 600;
+                viewerStage.style.transform = "translate3d(0," + (h + 80) + "px,0) scale(0.88)";
+                photoViewer.style.background = "rgba(0,0,0,0)";
+                viewerBar.style.opacity = "0";
+                viewerActions.style.opacity = "0";
+                setTimeout(function () {
+                    resetDismiss();
+                    closeViewer();
+                }, 240);
+            } else {
+                viewerStage.style.transform = "";
+                photoViewer.style.background = "";
+                viewerBar.style.opacity = "";
+                viewerActions.style.opacity = "";
+                setTimeout(function () { viewerStage.style.transition = ""; }, 280);
+            }
+        }
+
+        viewerStage.addEventListener("pointerdown", function (e) {
+            if (!slides.length) return;
+            pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            try { viewerStage.setPointerCapture(e.pointerId); } catch (err) {}
+
+            if (pointers.size === 2) {
+                var pts = Array.from(pointers.values());
+                pinchState = {
+                    d: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+                    s: zoom.s
+                };
+                dragging = false;
+                return;
+            }
+            if (zoom.s > 1.01) {
+                panState = { x: e.clientX, y: e.clientY, ox: zoom.x, oy: zoom.y };
+                dragging = false;
+                return;
+            }
+            dragging = true;
+            horizontal = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            dragOffX = 0;
+            dragStartTime = Date.now();
+            stageW = viewerStage.clientWidth || 1;
+        });
+
+        viewerStage.addEventListener("pointermove", function (e) {
+            if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            /* 双指缩放 */
+            if (pinchState && pointers.size >= 2) {
+                var pts = Array.from(pointers.values());
+                var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                if (pinchState.d > 0) {
+                    var s = pinchState.s * (d / pinchState.d);
+                    s = Math.min(5, Math.max(1, s));
+                    zoom.s = s;
+                    if (s <= 1.01) { zoom.x = 0; zoom.y = 0; }
+                    clampZoom();
+                    applyZoom(false);
+                }
+                return;
+            }
+
+            /* 放大后单指拖动画面 */
+            if (panState && pointers.size === 1) {
+                zoom.x = panState.ox + (e.clientX - panState.x);
+                zoom.y = panState.oy + (e.clientY - panState.y);
+                clampZoom();
+                applyZoom(false);
+                return;
+            }
+
+            if (dismissState) {
+                dismissState.dy = Math.max(0, e.clientY - dismissState.startY);
+                applyDismiss(dismissState.dy);
+                return;
+            }
+
+            if (!dragging) return;
+            var dx = e.clientX - startX;
+            var dy = e.clientY - startY;
+            if (!horizontal) {
+                if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) horizontal = true;
+                else if (dy > 10 && Math.abs(dy) > Math.abs(dx)) {
+                    dragging = false;
+                    dismissState = { startY: startY, dy: 0 };
+                    applyDismiss(0);
+                    return;
+                }
+                else if (dy < -10) { dragging = false; applyTransform(trackOffset, true); return; }
+            }
+            if (!horizontal) return;
+            dragOffX = dx;
+            var total = currentAlbum ? currentAlbum.photos.length - 1 : 0;
+            var off = trackOffset + dx;
+            if ((currentIndex === 0 && dx > 0) || (currentIndex === total && dx < 0)) {
+                off = trackOffset + dx * 0.32;
+            }
+            applyTransform(off, false);
+        });
+
+        function endDrag() {
+            if (!dragging) return;
+            dragging = false;
+            var dx = dragOffX;
+            var dt = Date.now() - dragStartTime;
+            var velocity = dt > 0 ? dx / dt : 0;   /* px/ms，用来做「快速轻扫」判定 */
+            dragOffX = 0;
+            var threshold = Math.max(50, stageW * 0.18);
+            if (dx <= -threshold || velocity < -0.35) { goTo(currentIndex + 1); return; }
+            if (dx >= threshold || velocity > 0.35) { goTo(currentIndex - 1); return; }
+            goTo(currentIndex);
+        }
+
+        function pointerEnd(e) {
+            pointers.delete(e.pointerId);
+            try { viewerStage.releasePointerCapture(e.pointerId); } catch (err) {}
+
+            if (dismissState) {
+                var ddy = dismissState.dy;
+                finishDismiss(ddy > 110);
+                return;
+            }
+
+            if (pinchState) {
+                if (pointers.size < 2) {
+                    pinchState = null;
+                    if (zoom.s < 1.05) { zoom.s = 1; zoom.x = 0; zoom.y = 0; }
+                    clampZoom();
+                    applyZoom(true);
+                }
+                return;
+            }
+
+            if (panState) { panState = null; return; }
+
+            if (!dragging) return;
+
+            /* 双击放大 / 还原 */
+            var taps = Math.abs(dragOffX) < 8 && Math.abs(e.clientX - startX) < 8;
+            var now = Date.now();
+            if (taps && now - lastTapAt < 300) {
+                lastTapAt = 0;
+                dragging = false;
+                if (zoom.s > 1.01) resetZoom();
+                else zoomAt(2.5, e.clientX, e.clientY);
+                applyTransform(trackOffset, true);
+                return;
+            }
+            lastTapAt = taps ? now : 0;
+            endDrag();
+        }
+        viewerStage.addEventListener("pointerup", pointerEnd);
+        viewerStage.addEventListener("pointercancel", pointerEnd);
+        window.addEventListener("resize", function () {
+            if (!photoViewer.classList.contains("open")) return;
+            stageW = viewerStage.clientWidth || 1;
+            goTo(currentIndex, false);
+        });
+
+        /* 按钮 */
+        albumBack.addEventListener("click", closeAlbum);
+        viewerClose.addEventListener("click", closeViewer);
+        actionCancel.addEventListener("click", closeAction);
+        actionDownload.addEventListener("click", function () {
+            if (!pendingPhoto) return;
+            var a = document.createElement("a");
+            a.href = pendingPhoto.file;
+            a.download = pendingPhoto.name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            closeAction();
+        });
+        actionSheet.addEventListener("click", function (e) {
+            if (e.target === actionSheet) closeAction();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                if (actionSheet.classList.contains("open")) { closeAction(); return; }
+                if (photoViewer.classList.contains("open")) { closeViewer(); return; }
+                if (albumSheet.classList.contains("open")) { closeAlbum(); }
+                return;
+            }
+            /* 大图页：左右方向键翻页，Home / End 跳到首尾 */
+            if (!photoViewer.classList.contains("open") || !currentAlbum) return;
+            var last = currentAlbum.photos.length - 1;
+            if (e.key === "ArrowLeft") {
+                goTo(currentIndex - 1);
+                e.preventDefault();
+            } else if (e.key === "ArrowRight") {
+                goTo(currentIndex + 1);
+                e.preventDefault();
+            } else if (e.key === "Home") {
+                goTo(0);
+                e.preventDefault();
+            } else if (e.key === "End") {
+                goTo(last);
+                e.preventDefault();
+            }
+        });
+
+        renderAlbums();
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var buttons = document.querySelectorAll(".video-toggle");
+        Array.prototype.forEach.call(buttons, function (btn) {
+            var target = document.getElementById(btn.getAttribute("data-more"));
+            if (!target) return;
+            var total = btn.getAttribute("data-total") || "";
+            btn.addEventListener("click", function () {
+                var expanded = !target.hasAttribute("hidden");
+                if (expanded) {
+                    target.setAttribute("hidden", "");
+                    btn.textContent = "展开全部 " + total + " 个 ↓";
+                    btn.setAttribute("aria-expanded", "false");
+                } else {
+                    target.removeAttribute("hidden");
+                    btn.textContent = "收起 ↑";
+                    btn.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+    })();
+    </script>
+
 </body>
 </html>
