@@ -1237,6 +1237,24 @@
             color: #ffffff;
             font-size: 0.85rem;
         }
+        .viewer-loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 10px;
+            font-size: 0.72rem;
+            color: #9ca3af;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .mini-spin {
+            width: 11px;
+            height: 11px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-top-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
         .viewer-bar button {
             width: 34px;
             height: 34px;
@@ -1270,6 +1288,23 @@
             align-items: center;
             justify-content: center;
         }
+        /* 加载转圈：只在需要等待时出现 */
+        .viewer-spinner {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 30px;
+            height: 30px;
+            margin: -15px 0 0 -15px;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            border-top-color: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
         .viewer-slide img {
             max-width: 100%;
             max-height: 100%;
@@ -2371,10 +2406,12 @@
     <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="查看照片" aria-hidden="true">
         <div class="viewer-bar">
             <span id="viewerCounter">1 / 1</span>
+            <span class="viewer-loading" id="viewerLoading"><i class="mini-spin"></i>载入中</span>
             <button type="button" id="viewerClose" aria-label="关闭">✕</button>
         </div>
         <div class="viewer-stage" id="viewerStage">
             <div class="viewer-track" id="viewerTrack"></div>
+            <div class="viewer-spinner" id="viewerSpinner" aria-hidden="true"></div>
         </div>
         <div class="viewer-actions">
             <p class="viewer-hint">
@@ -2454,6 +2491,8 @@
         var viewerClose = document.getElementById("viewerClose");
         var viewerStage = document.getElementById("viewerStage");
         var viewerTrack = document.getElementById("viewerTrack");
+        var viewerSpinner = document.getElementById("viewerSpinner");
+        var viewerLoading = document.getElementById("viewerLoading");
         var viewerDownload = document.getElementById("viewerDownload");
         var dlText = document.getElementById("dlText");
         var currentFileUrl = "";
@@ -2540,6 +2579,10 @@
             });
             viewerTrack.innerHTML = html;
             slides = Array.prototype.slice.call(viewerTrack.querySelectorAll("img"));
+            slides.forEach(function (im) {
+                im.addEventListener("load", updateSpinner);
+                im.addEventListener("error", updateSpinner);
+            });
             ensureLoaded(currentIndex);
         }
 
@@ -2578,9 +2621,28 @@
                 if (!img || img.getAttribute("data-hires")) return;
                 img.setAttribute("data-hires", "1");
                 var hi = new Image();
-                hi.onload = function () { if (slides[i] === img) img.src = hi.src; };
+                hi.onload = function () {
+                    if (slides[i] === img) {
+                        img.src = hi.src;
+                        img.setAttribute("data-sharp", "1");
+                        updateLoading();
+                    }
+                };
                 hi.src = currentAlbum.photos[i].file;
             }, 900);
+        }
+
+        function updateSpinner() {
+            var img = slides[currentIndex];
+            var ready = img && img.complete && img.naturalWidth > 0;
+            if (viewerSpinner) viewerSpinner.style.opacity = ready ? "0" : "1";
+        }
+
+        /* 当前这张是否已经是清晰版 */
+        function updateLoading() {
+            var img = slides[currentIndex];
+            var sharp = img && img.getAttribute("data-sharp") === "1";
+            if (viewerLoading) viewerLoading.style.opacity = sharp ? "0" : "1";
         }
 
         function applyTransform(px, animate) {
@@ -2607,6 +2669,8 @@
             viewerDownload.setAttribute("download", p.name);
             ensureLoaded(i);
             scheduleHiRes(i);
+            updateSpinner();
+            updateLoading();
         }
 
         function openViewer(index) {
