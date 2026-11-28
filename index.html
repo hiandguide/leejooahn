@@ -10,6 +10,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>李周安 HIAND 指南</title>
+    <link rel="preload" as="image" href="profile.jpeg" fetchpriority="high">
     <!-- 分享预览（微信/微博/Twitter 等） -->
     <meta name="description" content="李周安（이주안）中文应援指南：作品列表、照片下载、HIAND 问答、推荐视频与幕后花絮。">
     <meta property="og:type" content="website">
@@ -266,10 +267,6 @@
             padding-bottom: 0.8rem;
             border-bottom: 1px solid var(--border-color);
         }
-        .card-header i {
-            color: var(--accent-green);
-            font-size: 1.15rem;
-        }
         .card-header h2 {
             font-size: clamp(1.05rem, 4.4vw, 1.2rem);
             font-weight: 700;
@@ -365,11 +362,6 @@
             font-weight: 700;
             line-height: 1.5;
         }
-        .tip-title > i {
-            flex: 0 0 auto;
-            margin-top: 0.2em;
-            color: var(--accent-gold);
-        }
         .tip-title-text {
             min-width: 0;
             overflow-wrap: anywhere;
@@ -427,13 +419,6 @@
             border-color: var(--accent-green);
             background: rgba(255, 255, 255, 0.08);
         }
-        .search-box i {
-            position: absolute;
-            left: 0.9rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
         .faq-list {
             display: flex;
             flex-direction: column;
@@ -464,11 +449,6 @@
             /* 中文问题要能按字换行，否则会整句被挤到下一行，留下一个孤零零的「Q.」 */
             word-break: normal;
         }
-        .faq-question i {
-            color: var(--text-muted);
-            transition: transform 0.3s ease, color 0.3s ease;
-            flex: none;
-        }
         .faq-answer {
             display: grid;
             grid-template-rows: 0fr;
@@ -486,10 +466,6 @@
             padding: 0 1.1rem;
             transition: padding 0.32s ease;
         }
-        .faq-item.open .faq-question i {
-            transform: rotate(180deg);
-            color: var(--accent-green);
-        }
         .faq-item.open .faq-answer {
             grid-template-rows: 1fr;
         }
@@ -506,16 +482,6 @@
             gap: 0.9rem;
             margin-top: 0.9rem;
         }
-        .photo-card {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            margin: 0;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.03);
-        }
         /* 用 padding-top 撑出 3:4 比例，老版微信内核也能正常显示 */
         .photo-media {
             position: relative;
@@ -530,30 +496,6 @@
             height: 100%;
             object-fit: cover;
             display: block;
-        }
-        .photo-fallback {
-            position: absolute;
-            inset: 0;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 0.8rem;
-            color: var(--text-muted);
-            font-size: 0.76rem;
-            line-height: 1.5;
-            text-align: center;
-        }
-        .photo-fallback i {
-            font-size: 1.5rem;
-            opacity: 0.75;
-        }
-        .photo-card.is-missing .photo-media img {
-            display: none;
-        }
-        .photo-card.is-missing .photo-fallback {
-            display: flex;
         }
         .photo-meta {
             display: flex;
@@ -584,24 +526,6 @@
             font-size: 0.8rem;
             font-weight: 700;
             text-decoration: none;
-        }
-        .gallery-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            min-height: 160px;
-            padding: 1rem;
-            border: 1px dashed var(--border-color);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.02);
-            color: var(--text-muted);
-            font-size: 0.82rem;
-            text-align: center;
-        }
-        .gallery-card i {
-            font-size: 1.8rem;
         }
         .table-container {
             overflow-x: auto;
@@ -668,9 +592,6 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-        }
-        .video-title i {
-            color: #ef4444;
         }
         .video-links {
             display: flex;
@@ -1220,14 +1141,6 @@
         @media (hover: hover) {
             .album:hover .album-cover img { transform: scale(1.045); }
         }
-        .album-name {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #ffffff;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
         .album-count {
             font-size: 0.76rem;
             color: var(--text-muted);
@@ -1373,54 +1286,76 @@
         .viewer-hint {
             margin: 0;
             text-align: center;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
+            line-height: 1.55;
             color: #9ca3af;
         }
+        .viewer-hint b {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .viewer-hint .dim {
+            color: #6b7280;
+        }
         .viewer-download {
+            position: relative;
             flex: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 12px;
-            border-radius: 12px;
-            background: var(--accent-green);
-            color: #04231a;
-            font-weight: 700;
-            font-size: 0.92rem;
+            gap: 8px;
+            padding: 13px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
             text-decoration: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: background 0.2s ease, transform 0.12s ease, color 0.2s ease, border-color 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .viewer-download:active {
+            transform: scale(0.985);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .viewer-download .dl-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0%;
+            background: rgba(16, 185, 129, 0.55);
+            transition: width 0.18s linear;
+            pointer-events: none;
+        }
+        .viewer-download .i,
+        .viewer-download .dl-text { position: relative; }
+        .viewer-download.is-done {
+            background: rgba(16, 185, 129, 0.92);
+            border-color: rgba(16, 185, 129, 0.92);
+            color: #04231a;
+        }
+        .viewer-download.is-busy { pointer-events: none; }
+        /* 桌面端不要把按钮拉成整条通栏 */
+        @media (min-width: 641px) {
+            .viewer-actions {
+                align-items: center;
+            }
+            .viewer-hint {
+                max-width: 560px;
+            }
+            .viewer-download {
+                flex: 0 0 auto;
+                padding: 12px 30px;
+            }
         }
         /* 长按菜单 */
-        .action-sheet {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 10003;
-            padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
-            background: #ffffff;
-            border-radius: 16px 16px 0 0;
-            transform: translateY(110%);
-            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
-        }
-        .action-sheet.open { transform: translateY(0); }
-        .action-sheet button {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 15px 14px;
-            border: 0;
-            border-radius: 10px;
-            background: #f6f6f6;
-            color: #111111;
-            font-size: 0.98rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .action-sheet button + button { margin-top: 8px; }
-        .action-sheet .action-cancel { justify-content: center; font-weight: 500; color: #666666; }
         @media (min-width: 641px) {
             .album-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
             .album-photo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; padding: 4px; }
@@ -1441,8 +1376,6 @@
         .search-box .i { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
         .faq-question .i { color: var(--text-muted); transition: transform 0.3s ease, color 0.3s ease; flex: none; }
         .faq-item.open .faq-question .i { transform: rotate(180deg); color: var(--accent-green); }
-        .photo-fallback .i { font-size: 1.5rem; opacity: 0.75; }
-        .gallery-card .i { font-size: 1.8rem; }
         .video-title .i { color: #ef4444; }    </style>
 </head>
 <body>
@@ -2454,16 +2387,19 @@
             <div class="viewer-track" id="viewerTrack"></div>
         </div>
         <div class="viewer-actions">
-            <p class="viewer-hint">微信里长按照片，可直接「保存图片」到相册</p>
-            <a class="viewer-download" id="viewerDownload" href="#" download><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg> 下载原图</a>
+            <p class="viewer-hint">
+                微信里：<b>长按</b>照片，存原图（清晰后即可保存）<br>
+                电脑上：点<b>下载原图</b>按钮（微信里点只会收到文件）
+            </p>
+            <button class="viewer-download" id="viewerDownload" type="button">
+                <span class="dl-bar" id="dlBar" aria-hidden="true"></span>
+                <svg class="i" aria-hidden="true"><use href="#i-download"></use></svg>
+                <span class="dl-text" id="dlText">下载原图</span>
+            </button>
         </div>
     </div>
 
-    <div class="action-sheet" id="actionSheet" role="dialog" aria-modal="true" aria-label="照片操作">
-        <button type="button" id="actionDownload"><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg> 下载</button>
-        <button type="button" id="actionCancel" class="action-cancel">取消</button>
-    </div>
-
+    
     <script>
     (function () {
         /* ===== 相册数据：以后加相册在这里加一项即可 ===== */
@@ -2530,15 +2466,14 @@
         var viewerStage = document.getElementById("viewerStage");
         var viewerTrack = document.getElementById("viewerTrack");
         var viewerDownload = document.getElementById("viewerDownload");
-        var actionSheet = document.getElementById("actionSheet");
-        var actionDownload = document.getElementById("actionDownload");
-        var actionCancel = document.getElementById("actionCancel");
+        var dlBar = document.getElementById("dlBar");
+        var dlText = document.getElementById("dlText");
+        var currentFileUrl = "";
+        var currentFileName = "";
+        var downloading = false;
 
         var currentAlbum = null;
         var currentIndex = 0;
-        var pendingPhoto = null;
-        var pressTimer = null;
-        var longPressed = false;
 
         function lock(on) {
             document.body.classList.toggle("modal-open", on);
@@ -2552,7 +2487,7 @@
                     : "";
                 html += '<button type="button" class="album" data-album="' + a.id + '">' +
                     '<span class="album-cover">' +
-                    '<img src="' + a.photos[0].src + '" alt="" loading="lazy" decoding="async">' +
+                    '<img src="' + a.photos[0].src + '" alt="" loading="eager" decoding="async">' +
                     '<span class="album-label">' + a.title + "</span>" +
                     badge +
                     "</span>" +
@@ -2587,6 +2522,8 @@
                     "</button>";
             });
             albumPhotoGrid.innerHTML = html;
+            /* 预取前三张大图，点开第一张就是现成的 */
+            prefetch(album.photos.slice(0, 3).map(function (ph) { return ph.view || ph.file; }));
             albumSheet.classList.add("open");
             albumSheet.setAttribute("aria-hidden", "false");
             lock(true);
@@ -2595,7 +2532,7 @@
         function closeAlbum() {
             albumSheet.classList.remove("open");
             albumSheet.setAttribute("aria-hidden", "true");
-            if (!photoViewer.classList.contains("open") && !actionSheet.classList.contains("open")) lock(false);
+            if (!photoViewer.classList.contains("open")) lock(false);
         }
 
         /* ── 大图：横向轮播，拖动时相邻照片跟着走，松手吸附 ── */
@@ -2642,6 +2579,23 @@
             }, 260);
         }
 
+        /* 当前这张在画面出来之后，后台换成原图：长按照片保存的就是原图 */
+        var hiResTimer = null;
+        function scheduleHiRes(i) {
+            if (hiResTimer) { clearTimeout(hiResTimer); hiResTimer = null; }
+            var conn = navigator.connection || null;
+            if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+            hiResTimer = setTimeout(function () {
+                if (i !== currentIndex) return;
+                var img = slides[i];
+                if (!img || img.getAttribute("data-hires")) return;
+                img.setAttribute("data-hires", "1");
+                var hi = new Image();
+                hi.onload = function () { if (slides[i] === img) img.src = hi.src; };
+                hi.src = currentAlbum.photos[i].file;
+            }, 900);
+        }
+
         function applyTransform(px, animate) {
             if (!stageW) stageW = viewerStage.clientWidth || 1;
             viewerTrack.style.transition = animate ? "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
@@ -2660,9 +2614,10 @@
             applyTransform(trackOffset, animate !== false);
             viewerCounter.textContent = (i + 1) + " / " + currentAlbum.photos.length;
             var p = currentAlbum.photos[i];
-            viewerDownload.href = p.file;
-            viewerDownload.setAttribute("download", p.name);
+            currentFileUrl = p.file;
+            currentFileName = p.name;
             ensureLoaded(i);
+            scheduleHiRes(i);
         }
 
         function openViewer(index) {
@@ -2681,18 +2636,7 @@
             resetDismiss();
             photoViewer.classList.remove("open");
             photoViewer.setAttribute("aria-hidden", "true");
-            if (!albumSheet.classList.contains("open") && !actionSheet.classList.contains("open")) lock(false);
-        }
-
-        function openAction(photo) {
-            pendingPhoto = photo;
-            actionSheet.classList.add("open");
-            lock(true);
-        }
-
-        function closeAction() {
-            actionSheet.classList.remove("open");
-            if (!albumSheet.classList.contains("open") && !photoViewer.classList.contains("open")) lock(false);
+            if (!albumSheet.classList.contains("open")) lock(false);
         }
 
         /* 相册列表点击 */
@@ -2945,23 +2889,74 @@
         /* 按钮 */
         albumBack.addEventListener("click", closeAlbum);
         viewerClose.addEventListener("click", closeViewer);
-        actionCancel.addEventListener("click", closeAction);
-        actionDownload.addEventListener("click", function () {
-            if (!pendingPhoto) return;
-            var a = document.createElement("a");
-            a.href = pendingPhoto.file;
-            a.download = pendingPhoto.name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            closeAction();
-        });
-        actionSheet.addEventListener("click", function (e) {
-            if (e.target === actionSheet) closeAction();
+
+        /* 下载原图：带进度条 + 完成反馈 */
+        viewerDownload.addEventListener("click", function () {
+            if (downloading || !currentFileUrl) return;
+            downloading = true;
+            viewerDownload.classList.add("is-busy");
+            dlText.textContent = "下载中…";
+            dlBar.style.width = "4%";
+
+            function finish(ok) {
+                dlBar.style.width = "100%";
+                dlText.textContent = ok ? "已保存" : "已开始下载";
+                viewerDownload.classList.add("is-done");
+                setTimeout(function () {
+                    downloading = false;
+                    viewerDownload.classList.remove("is-busy", "is-done");
+                    dlBar.style.width = "0%";
+                    dlText.textContent = "下载原图";
+                }, 1600);
+            }
+
+            function saveBlob(blob) {
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = currentFileName || "photo.jpg";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+                finish(true);
+            }
+
+            function fallback() {
+                var a = document.createElement("a");
+                a.href = currentFileUrl;
+                a.download = currentFileName || "photo.jpg";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                finish(false);
+            }
+
+            if (!window.fetch || !window.ReadableStream) { fallback(); return; }
+
+            fetch(currentFileUrl, { cache: "force-cache" }).then(function (res) {
+                if (!res.ok || !res.body || !res.body.getReader) throw new Error("no stream");
+                var total = Number(res.headers.get("Content-Length")) || 0;
+                var reader = res.body.getReader();
+                var chunks = [];
+                var received = 0;
+                function pump() {
+                    return reader.read().then(function (r) {
+                        if (r.done) return;
+                        chunks.push(r.value);
+                        received += r.value.length;
+                        var pct = total ? Math.min(99, Math.round(received / total * 100)) : 55;
+                        dlBar.style.width = pct + "%";
+                        dlText.textContent = total ? pct + "%" : "下载中…";
+                        return pump();
+                    });
+                }
+                return pump().then(function () {
+                    saveBlob(new Blob(chunks, { type: "image/jpeg" }));
+                });
+            }).catch(fallback);
         });
         document.addEventListener("keydown", function (e) {
             if (e.key === "Escape") {
-                if (actionSheet.classList.contains("open")) { closeAction(); return; }
                 if (photoViewer.classList.contains("open")) { closeViewer(); return; }
                 if (albumSheet.classList.contains("open")) { closeAlbum(); }
                 return;
@@ -2984,8 +2979,44 @@
             }
         });
 
+        /* ── 预加载：先把这个相册最可能看到的几张备好，点开就不用等 ── */
+        function prefetch(urls) {
+            urls.forEach(function (u) {
+                var im = new Image();
+                im.decoding = "async";
+                im.src = u;
+            });
+        }
+
+        function prefetchAllThumbs() {
+            /* 弱网 / 省流量模式下不抢带宽 */
+            var conn = navigator.connection || navigator.mozConnection || null;
+            if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+            var urls = [];
+            GALLERY_ALBUMS.forEach(function (a) {
+                a.photos.forEach(function (ph) { urls.push(ph.src); });
+            });
+            prefetch(urls.slice(0, 12));
+        }
+
         renderAlbums();
+
+        /* 页面空闲时，把相册里的缩略图预热（每张才 15KB） */
+        if ("requestIdleCallback" in window) {
+            requestIdleCallback(prefetchAllThumbs, { timeout: 2500 });
+        } else {
+            setTimeout(prefetchAllThumbs, 1200);
+        }
     })();
+    </script>
+
+    <script>
+    /* 注册 Service Worker：第一次照常下载，之后图片走本地缓存 */
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+    }
     </script>
 
     <script>
