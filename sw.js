@@ -69,3 +69,18 @@ self.addEventListener("fetch", function (e) {
         })
     );
 });
+
+/* 页面把「需要预存的图片清单」发过来，一次性存进缓存 */
+self.addEventListener("message", function (e) {
+    var data = e.data || {};
+    if (data.type !== "precache" || !Array.isArray(data.urls)) return;
+    e.waitUntil(
+        caches.open(CACHE).then(function (c) {
+            return Promise.all(data.urls.map(function (u) {
+                return c.match(u).then(function (hit) {
+                    return hit || c.add(u).catch(function () {});
+                });
+            }));
+        })
+    );
+});

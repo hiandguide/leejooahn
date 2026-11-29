@@ -26,7 +26,6 @@
     <meta name="twitter:title" content="李周安 이주안 · HIAND 指南">
     <meta name="twitter:description" content="李周安（이주안）中文应援指南：作品列表、照片下载、HIAND 问答、推荐视频与幕后花絮。">
     <meta name="twitter:image" content="https://hiandguide.github.io/leejooahn/og.jpg">
-    <!-- Font Awesome Icons -->
     <style>
         :root {
             --bg-dark: #0f1419;
@@ -69,8 +68,8 @@
             padding-bottom: 0 !important;
             /* 允许双指缩放，但屏蔽双击放大（避免误触把页面放大） */
             touch-action: manipulation;
-            /* keep-all 保证韩文不被随意拆开，anywhere 保证长句/长英文在窄屏也一定会换行 */
-            word-break: keep-all;
+            /* 中文按字换行；长英文/链接用 anywhere 兜底 */
+            word-break: normal;
             overflow-wrap: anywhere;
         }
         button, input, textarea, select {
@@ -94,22 +93,6 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-        }
-        .main-slogan {
-            font-size: clamp(0.88rem, 3.8vw, 1.05rem);
-            font-weight: 800;
-            color: var(--accent-gold);
-            background: rgba(251, 191, 36, 0.12);
-            padding: 7px 18px;
-            border-radius: 20px;
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            margin-bottom: 1.2rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            letter-spacing: -0.3px;
-            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.1);
-            max-width: 100%;
         }
         .profile-img-wrapper {
             position: relative;
@@ -386,18 +369,6 @@
             line-height: 1.75;
             overflow-wrap: anywhere;
         }
-        .time-badge {
-            position: absolute;
-            top: 1.1rem;
-            right: 1.1rem;
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--accent-green);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 12px;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-        }
         .search-box {
             position: relative;
             margin-bottom: 1rem;
@@ -476,57 +447,7 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
         /* 画廊 & 表格 & 视频 */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
-            gap: 0.9rem;
-            margin-top: 0.9rem;
-        }
         /* 用 padding-top 撑出 3:4 比例，老版微信内核也能正常显示 */
-        .photo-media {
-            position: relative;
-            width: 100%;
-            padding-top: 133.333%;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(255, 255, 255, 0.03));
-        }
-        .photo-media img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .photo-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 6px;
-            margin-top: auto;
-            padding: 0.7rem 0.8rem;
-            background: rgba(0, 0, 0, 0.2);
-        }
-        .photo-name {
-            min-width: 0;
-            font-size: 0.82rem;
-            line-height: 1.45;
-            color: var(--text-muted);
-            overflow-wrap: anywhere;
-        }
-        .photo-download {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            width: 100%;
-            padding: 6px 12px;
-            border-radius: 6px;
-            background: var(--accent-green);
-            color: #000000;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
         .table-container {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
@@ -640,6 +561,7 @@
             color: var(--text-main);
             border-color: var(--accent-green);
         }
+        .nowrap { white-space: nowrap; }
         .video-note {
             margin: calc(-0.4rem) 0 1rem;
             padding: 10px 12px;
@@ -652,7 +574,6 @@
         }
         @media (max-width: 640px) {
             .hero { padding: 1.9rem 1rem 1.3rem; }
-            .main-slogan { padding: 6px 14px; }
             .card-header { margin-bottom: 1rem; }
             .card { padding: 1.05rem; }
             .info-grid { grid-template-columns: 1fr; }
@@ -663,7 +584,6 @@
             .faq-item.open .faq-answer > .faq-answer-inner { padding: 0.85rem 0.95rem 1rem; }
             .search-box input { font-size: 16px; }
             .tab-btn { padding: 0.9rem 0.85rem; }
-            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
             /* 移动端滚动时 backdrop-filter 很吃性能，改成实色底 */
             .nav-wrapper {
                 background: rgba(15, 20, 25, 0.97);
@@ -1141,10 +1061,6 @@
         @media (hover: hover) {
             .album:hover .album-cover img { transform: scale(1.045); }
         }
-        .album-count {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
         .gallery-hint {
             margin-top: 0.9rem;
             font-size: 0.78rem;
@@ -1191,6 +1107,14 @@
         }
         .album-sheet-title { font-size: 0.98rem; font-weight: 700; color: #ffffff; }
         .album-sheet-sub { font-size: 0.76rem; color: var(--text-muted); }
+        /* 相册说明文字（只在有 note 的相册出现） */
+        .album-note {
+            padding: 10px 16px 8px;
+            font-size: 0.74rem;
+            line-height: 1.62;
+            color: #9ca3af;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
         .album-photo-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1867,7 +1791,7 @@
                     <h2>入坑初期推荐观看</h2>
                 </div>
 
-                <p class="video-note">此处保留YouTube视频，因地区限制，需要🪜才能打开。</p>
+                <p class="video-note">目前大部分视频仍是 YouTube 链接（需🪜）；<span class="nowrap">b站</span>版本正在陆续补充，有对应资源欢迎通过气泡留言~</p>
                 
                 <div class="video-card-list">
                     <div class="video-card">
@@ -1880,22 +1804,22 @@
                     <div class="video-card">
                         <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 2. 官方粉丝名公开</div>
                         <div class="video-links">
-                            <a href="https://youtu.be/PUjXVQAKvIY?si=BZgRzogdTlDbRXCr" target="_blank" class="video-btn">
-                                <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 官方粉丝名公开视频</a>
+                            <a href="https://youtu.be/PUjXVQAKvIY?si=BZgRzogdTlDbRXCr" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube</a>
+                            <a href="https://b23.tv/8421gW7" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> b站</a>
                         </div>
                     </div>
                     <div class="video-card">
                         <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 3. 50问50答 <span class="notranslate">Interview</span></div>
                         <div class="video-links">
-                            <a href="https://youtu.be/ZSYK7FRd5bo?si=UL1qn3KgN-iLj8Wi" target="_blank" class="video-btn">
-                                <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 观看采访</a>
+                            <a href="https://youtu.be/ZSYK7FRd5bo?si=UL1qn3KgN-iLj8Wi" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube</a>
+                            <a href="https://b23.tv/0KnzIII" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> b站</a>
                         </div>
                     </div>
                     <div class="video-card">
                         <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 4. 随便问吧</div>
                         <div class="video-links">
-                            <a href="https://youtu.be/9Zfw4znAwjo?si=SFZq0BaHQGuX704_" target="_blank" class="video-btn">
-                                <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> Q&amp;A 视频</a>
+                            <a href="https://youtu.be/9Zfw4znAwjo?si=SFZq0BaHQGuX704_" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube</a>
+                            <a href="https://b23.tv/u3FS9ap" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> b站</a>
                         </div>
                     </div>
                     <div class="video-card">
@@ -1940,7 +1864,8 @@
                     <div class="video-card">
                         <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 4. <span class="notranslate">洪锡天的宝石盒</span></div>
                         <div class="video-links">
-                            <a href="https://youtu.be/uBBjFQvByrE?si=3FjMFDhv4hGKQ-Fh" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 观看视频</a>
+                            <a href="https://youtu.be/uBBjFQvByrE?si=3FjMFDhv4hGKQ-Fh" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube</a>
+                            <a href="https://b23.tv/time2y2" target="_blank" class="video-btn"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> b站</a>
                         </div>
                     </div>
                     <div class="video-card">
@@ -2146,7 +2071,7 @@
                 <br>你好！我是《李周安指南》<b>汉化版</b>的制作者，该指南原链接：<a href="https://guide-lovat-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">https://guide-lovat-alpha.vercel.app/</a>，一切基于原指南进行汉化并稍作补充，此处感谢这位制作者老师授权。<br><br>
                 不少<span class="notranslate">좐망대（周安展望台）</span>好像都在参考这份指南！由于我平时信息同步可能有疏漏，所以加了<b>意见发送</b>功能——点右下角的气泡，把错误、缺漏或想补充的内容告诉我们，确认后我会尽快修正、补充。<br><br>
                 <b>更新固定在每周六~周日进行！</b><br><br>
-                另外，推荐内容目前保留的是 <span class="notranslate">YouTube</span> 视频（🪜）；为了方便中粉观看，后续也会补充国内平台的搬运视频。汉化版还在不断完善中，有更好的建议，同样欢迎通过气泡投稿。<br>
+                汉化版还在不断完善中，有更好的建议，同样欢迎通过气泡投稿。<br>
                 <br>感谢使用:) 祝你追星愉快 ~
             </p>
             <div class="notice-actions">
@@ -2349,44 +2274,47 @@
          */
         (function checkForUpdate() {
             if (location.protocol !== "http:" && location.protocol !== "https:") return;
-            if (!window.fetch || !window.crypto || !crypto.subtle) return;
+            if (!window.fetch) return;
             const conn = navigator.connection;
             if (conn && conn.saveData) return;
 
             const LAST_KEY = "guide.checkAt";
-            const HASH_KEY = "guide.hash";
+            const TAG_KEY = "guide.tag";
             const last = Number(storeGet(LAST_KEY) || 0);
             if (Date.now() - last < 5 * 60 * 1000) return;
             storeSet(LAST_KEY, String(Date.now()));
 
+            /* 只发 HEAD，比对 ETag / Last-Modified，不再下载整页 */
             const run = () => {
                 fetch(location.pathname + "?_=" + Date.now(), {
-                    cache: "no-store",
-                    headers: { "Pragma": "no-cache", "Cache-Control": "no-cache" }
-                }).then(res => res.ok ? res.text() : null).then(async (text) => {
-                    if (!text) return;
-                    const buf = new TextEncoder().encode(text);
-                    const digest = await crypto.subtle.digest("SHA-256", buf);
-                    const hash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
-                    const prev = storeGet(HASH_KEY);
-                    storeSet(HASH_KEY, hash);
-                    if (!prev || prev === hash) return;
+                    method: "HEAD",
+                    cache: "no-store"
+                }).then(function (res) {
+                    if (!res.ok) return null;
+                    return res.headers.get("etag") || res.headers.get("last-modified");
+                }).then(function (tag) {
+                    if (!tag) return;
+                    const prev = storeGet(TAG_KEY);
+                    storeSet(TAG_KEY, tag);
+                    if (!prev || prev === tag) return;
                     const toast = document.getElementById("updateToast");
+                    if (!toast) return;
                     toast.classList.add("show");
-                    document.getElementById("updateReload").addEventListener("click", () => {
+                    document.getElementById("updateReload").addEventListener("click", function () {
                         const url = new URL(location.href);
                         url.searchParams.set("v", Date.now().toString());
                         location.replace(url.toString());
                     });
-                    const dismiss = document.getElementById("updateDismiss");
-                    dismiss.addEventListener("click", () => toast.classList.remove("show"));
-                    setTimeout(() => toast.classList.remove("show"), 20000);
-                }).catch(() => {});
+                    document.getElementById("updateDismiss").addEventListener("click", function () {
+                        toast.classList.remove("show");
+                    });
+                    setTimeout(function () { toast.classList.remove("show"); }, 20000);
+                }).catch(function () {});
             };
             if ("requestIdleCallback" in window) {
-                requestIdleCallback(run, { timeout: 3000 });
+                requestIdleCallback(run, { timeout: 6000 });
             } else {
-                setTimeout(run, 1500);
+                setTimeout(run, 4000);
             }
         })();
     </script>
@@ -2400,6 +2328,7 @@
                 <div class="album-sheet-sub" id="albumSheetSub"></div>
             </div>
         </div>
+        <div class="album-note" id="albumNote" hidden></div>
         <div class="album-photo-grid" id="albumPhotoGrid"></div>
     </div>
 
@@ -2447,8 +2376,10 @@
             {
                 id: "photo3",
                 title: "润唇膏合集",
+                note: "Le Labo 保湿效果最好，但很油光。<br>L:A BRUKET 用得最多；嘴唇特别干的时候就用 Le Labo；车里一直常备喜马拉雅润唇膏。<br>剩下另外两支，一般旅行的时候放包里当备用——nutsline 和凡士林几乎一样，撕嘴唇撕到流血的时候偶尔拿来用。",
                 photos: [
-                    { src: "thumbs/photo3.webp", view: "view/photo3.jpg", file: "photo3.jpeg", name: "립밤 모음집.jpg" }
+                    { src: "thumbs/g3_1.webp", view: "view/g3_1.jpg", file: "gallery3/1.jpeg", name: "립밤 모음집 1.jpg" },
+                    { src: "thumbs/g3_2.webp", view: "view/g3_2.jpg", file: "gallery3/2.jpg", name: "립밤 모음집 2.jpg" }
                 ]
             },
             {
@@ -2486,6 +2417,7 @@
         var albumSheetTitle = document.getElementById("albumSheetTitle");
         var albumSheetSub = document.getElementById("albumSheetSub");
         var albumPhotoGrid = document.getElementById("albumPhotoGrid");
+        var albumNote = document.getElementById("albumNote");
         var photoViewer = document.getElementById("photoViewer");
         var viewerCounter = document.getElementById("viewerCounter");
         var viewerClose = document.getElementById("viewerClose");
@@ -2541,6 +2473,13 @@
             }
             albumSheetTitle.textContent = album.title;
             albumSheetSub.textContent = album.photos.length + " 张照片";
+            if (album.note) {
+                albumNote.innerHTML = album.note;
+                albumNote.hidden = false;
+            } else {
+                albumNote.innerHTML = "";
+                albumNote.hidden = true;
+            }
             var html = "";
             album.photos.forEach(function (p, i) {
                 html += '<button type="button" class="album-photo" data-index="' + i + '">' +
@@ -2594,7 +2533,11 @@
             img.setAttribute("data-full", "1");
             var full = new Image();
             full.onload = function () {
-                if (slides[i] === img) img.src = full.src;
+                if (slides[i] === img) {
+                    img.src = full.src;
+                    img.setAttribute("data-sharp", "1");
+                    updateLoading();
+                }
             };
             full.src = currentAlbum.photos[i].view || currentAlbum.photos[i].file;
         }
@@ -2622,11 +2565,7 @@
                 img.setAttribute("data-hires", "1");
                 var hi = new Image();
                 hi.onload = function () {
-                    if (slides[i] === img) {
-                        img.src = hi.src;
-                        img.setAttribute("data-sharp", "1");
-                        updateLoading();
-                    }
+                    if (slides[i] === img) img.src = hi.src;
                 };
                 hi.src = currentAlbum.photos[i].file;
             }, 900);
@@ -2987,6 +2926,11 @@
             });
         }
 
+        window.__galleryThumbs = [];
+        GALLERY_ALBUMS.forEach(function (a) {
+            a.photos.forEach(function (ph) { window.__galleryThumbs.push(ph.src); });
+        });
+
         function prefetchAllThumbs() {
             /* 弱网 / 省流量模式下不抢带宽 */
             var conn = navigator.connection || navigator.mozConnection || null;
@@ -2995,16 +2939,28 @@
             GALLERY_ALBUMS.forEach(function (a) {
                 a.photos.forEach(function (ph) { urls.push(ph.src); });
             });
-            prefetch(urls.slice(0, 12));
+            /* 一张一张来，不并发轰炸，避免和正文争带宽 */
+            var i = 0;
+            (function next() {
+                if (i >= urls.length) return;
+                var im = new Image();
+                im.onload = im.onerror = function () {
+                    i++;
+                    setTimeout(next, 50);
+                };
+                im.src = urls[i];
+            })();
         }
 
         renderAlbums();
 
-        /* 页面空闲时，把相册里的缩略图预热（每张才 15KB） */
-        if ("requestIdleCallback" in window) {
-            requestIdleCallback(prefetchAllThumbs, { timeout: 2500 });
+        /* 页面加载完就开始在后台预热所有缩略图（每张约 14KB，顺序加载） */
+        if (document.readyState === "complete") {
+            setTimeout(prefetchAllThumbs, 300);
         } else {
-            setTimeout(prefetchAllThumbs, 1200);
+            window.addEventListener("load", function () {
+                setTimeout(prefetchAllThumbs, 300);
+            });
         }
     })();
     </script>
@@ -3013,7 +2969,20 @@
     /* 注册 Service Worker：第一次照常下载，之后图片走本地缓存 */
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-            navigator.serviceWorker.register("sw.js").catch(function () {});
+            navigator.serviceWorker.register("sw.js").then(function () {
+                /* 激活后把缩略图清单交给 SW 预存，下次打开直接命中缓存 */
+                navigator.serviceWorker.ready.then(function (reg) {
+                    if (!reg.active) return;
+                    var conn = navigator.connection || null;
+                    if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+                    /* 等页面稳定 3 秒再预存，避免和首屏内容抢带宽 */
+                    setTimeout(function () {
+                        var urls = [];
+                        (window.__galleryThumbs || []).forEach(function (u) { urls.push(u); });
+                        if (urls.length) reg.active.postMessage({ type: "precache", urls: urls });
+                    }, 3000);
+                });
+            }).catch(function () {});
         });
     }
     </script>
