@@ -1,7 +1,7 @@
 /* 李周安指南 · 离线/加速缓存
    第一次访问照常下载，之后所有图片直接走本地缓存，不再受 GitHub Pages 的 10 分钟限制。
    发版时把 VERSION 改一下，旧缓存会自动清掉。 */
-var VERSION = "v1";
+var VERSION = "v2";
 var CACHE = "hiand-guide-" + VERSION;
 
 var CORE = ["./", "./index.html", "./og.jpg", "./profile.jpeg"];
@@ -36,6 +36,9 @@ self.addEventListener("fetch", function (e) {
     if (req.method !== "GET") return;
     var url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
+
+    /* 视频/音频：完全交给浏览器原生处理，保留 Range 请求，才能边下边播 */
+    if (/\.(mp4|webm|m4v|mov|mp3|m4a|ogg|wav)$/i.test(url.pathname)) return;
 
     /* 图片：缓存优先，没命中就下载并顺手存起来 */
     if (isImage(url)) {
