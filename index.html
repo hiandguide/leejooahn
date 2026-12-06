@@ -1363,7 +1363,6 @@
             .xhs-more-list, .xhs-chev { transition: none; }
         }
 
-
         /* 只有指针设备才启用 hover，避免手机点完后颜色残留 */
         @media (hover: hover) and (pointer: fine) {
             .video-btn:hover { background: var(--accent-green); color: #000000; font-weight: 700; border-color: var(--accent-green); }
@@ -1377,6 +1376,7 @@
 
         .faq-note { margin-top: 8px; padding: 8px 12px; border-left: 2px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); }
         .faq-note > * + * { margin-top: 2px; }
+        .faq-video { display: block; width: 100%; max-width: 420px; margin-top: 10px; border-radius: 10px; background: #000; }
     </style>
 </head>
 <body>
@@ -1478,6 +1478,12 @@
                     <div class="info-box">
                         <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-cake-candles"></use></svg> 出生日期</div>
                         <div class="info-value">1996年1月24日</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-cake-candles"></use></svg> 属相 / 农历生日</div>
+                        <div class="info-value">属猪
+                            <span style="font-size: 0.82rem; color: #94a3b8; font-weight: normal;">农历 1995/12/05</span>
+                        </div>
                     </div>
                     <div class="info-box">
                         <div class="info-label"><svg class="i" aria-hidden="true"><use href="#i-ruler-vertical"></use></svg> 身高 / 血型</div>
@@ -1676,7 +1682,6 @@
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">属于胆子大的类型，据说“完全不”相信八字/鬼神。</div></div>
                     </div>
-                    
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 听歌用什么App？</span>
@@ -1684,7 +1689,6 @@
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">订阅了YouTube Premium，音乐主要在YouTube上听。</div></div>
                     </div>
-                    
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. 喜欢玩游戏或看体育比赛吗？</span>
@@ -1737,7 +1741,6 @@
                         <br>（26.10.27 回复）无名指 11 号（5.3cm）。
                         <br>（26.12.05 补充）无名指平时 10 号，但中间那块骨头的原因，要 11 号才宽松。</div></div>
                     </div>
-                    
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. “<span class="notranslate">이주앙（李周昂）</span>”事件是什么？</span>
@@ -1753,6 +1756,72 @@
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner">AirMade 加热式自动清洗 The Great 加湿器 2.0。</div></div>
                     </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 中文留言的翻译需要你自己点开吗？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">需要自己点开，翻译不会自动展开，得一条一条点。<br>他还说：我动了几十次手指发消息，难道连点一下都不肯吗——你随意发就好。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 直播的评论会翻译吗？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">不会。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 直播时为什么话不多？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">评论刷得太快。读完问题、准备回答之前，新的问题已经刷上去了；读问题和回答问题也是两件事，几百条提问里只能挑着答。</div></div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 衣柜收纳的秘诀是？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">两年以上没穿的衣服毫不犹豫扔掉；舍不得扔就分给熟人。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 会在意纪念日吗？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">和自己有关的纪念日很重要；情人节、白色情人节、Pepero Day、圣诞节这类就不太在意。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 和恋人分手后还能当朋友吗？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">他在采访里说的「朋友」，不是常常见面、关系很好的那种，而是像李美度那样：遇到难事时，以律师身份在背后默默帮忙的朋友。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 为什么「我爱你」这句话很难说出口？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">责任感太重。用行动让对方感受到的话，爱意自然会被知道；但先说出口会抬高期待，达不到时的失落可能更大。他也说并不是完全不说，认真留言时偶尔会写。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 运动时用的护具和助力带是什么牌子？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">手腕和胳膊肘是 <b>ZAMST</b>；练背的助力带是 <b>Zero to Hero</b> 和 <b>Versa</b>。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 「Mom, I need some money」是什么？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">小学时英语老师拍下、发给妈妈的课堂录像，他在视频里用英语说「Mom, I need some money」。<video class="faq-video" controls preload="none" playsinline poster="media/261206-elementary-english.jpg" src="media/261206-elementary-english.mp4"></video></div></div>
+                    </div>
+
                     <div class="faq-item">
                         <div class="faq-question" onclick="toggleFAQ(this)">
                             <span>Q. Instagram 账号为什么取名叫 in_2_weeks？</span>
@@ -1767,7 +1836,19 @@
                         </div>
                         <div class="faq-answer"><div class="faq-answer-inner"><span class="notranslate">아샷추</span>（冰茶 + 一份浓缩）。<div class="faq-note">※（26.12.05 补充）被问到「不是冰美式的话」时这样回答的。<br>韩国咖啡店的「<span class="notranslate">아이스티</span>」通常是桃子味冰茶，不是红茶，加了浓缩就是 <span class="notranslate">아샷추</span>。</div></div></div>
                     </div>
-                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 关于四次高考的一些事</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">
+                            <b>Q. 高考那天带了什么便当？</b>
+                            <div class="faq-note">按顺序问下来是这样的：<br>第一次——没带，朋友分了饭给他；<br>第二次——不饿，就没带；<br>最后一次——带的是紫菜包饭；<br>到第四次才自己带，结果还是饿。<br>三修那年只考了随时招生（<span class="notranslate">수시</span>）。</div>
+                            <div class="faq-note">※ 那期间一边准备入学，一边打工生活，据他说那时打工最多。</div>
+                            <div class="faq-note">※ 原动力：想让说「你做不到」的人看看的固执和自尊心——「你们凭什么断定我的极限」；现在的动力是「今年要比去年更成长」。</div>
+                        </div></div>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -1851,9 +1932,7 @@
                     <svg class="i" style="color: #ffdd00;" aria-hidden="true"><use href="#i-hand-point-up"></use></svg>
                     <h2>入坑初期推荐观看</h2>
                 </div>
-
                 <p class="video-note">目前大部分视频仍是 YouTube 链接（需🪜）；<span class="nowrap">b站</span>版本正在陆续补充，有对应资源欢迎通过气泡留言~</p>
-                
                 <div class="video-card-list">
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #10b981" aria-hidden="true"><use href="#i-book"></use></svg> 1. 树维基</div>
@@ -1877,13 +1956,11 @@
                     </div>
                 </div>
             </div>
-            
             <div class="card">
                 <div class="card-header">
                     <svg class="i" style="color: #ef4444;" aria-hidden="true"><use href="#i-youtube"></use></svg>
                     <h2>推荐视频合集</h2>
                 </div>
-                
                 <div class="video-card-list">
                     <div class="video-card">
                         <div class="video-title"><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg> 1. <span class="notranslate">全知干预视角</span></div>
@@ -1912,7 +1989,6 @@
                     <svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg>
                     <h2>幕后视频</h2>
                 </div>
-                
                 <div class="video-card-list">
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 1. <span class="notranslate">不是你的恋爱</span> 制作花絮</div>
@@ -1921,17 +1997,14 @@
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 2. <span class="notranslate">不是你的恋爱</span> 剧集片段</div>
                         <div class="video-links"><button type="button" class="video-btn xhs-more" data-xhs="yt-more-nmd"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube<span class="video-count">34</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="yt-more-nmd"><li><a href="https://www.youtube.com/watch?v=v1M1h34SOn0" target="_blank" rel="noopener noreferrer"><span>第2集 联系美道</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=yZJidFLfcPM" target="_blank" rel="noopener noreferrer"><span>第2集 对峙</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=iclN4Zkvtco" target="_blank" rel="noopener noreferrer"><span>第2集 道歉</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=ck4KesysqPw" target="_blank" rel="noopener noreferrer"><span>第3集 谈判</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=B8o4Lk8-ir0" target="_blank" rel="noopener noreferrer"><span>第3集 生气</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=Dy0nLdE1HB8" target="_blank" rel="noopener noreferrer"><span>第4集 饭局被搅</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=bhTTvROClP8" target="_blank" rel="noopener noreferrer"><span>第4集 导演回归</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=Yt1cBf1Bf48" target="_blank" rel="noopener noreferrer"><span>第4集 苦恼</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=Oh_oWMRxJCQ" target="_blank" rel="noopener noreferrer"><span>第4集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/KKCszQrQnrc" target="_blank" rel="noopener noreferrer"><span>泰胜×美道 竖屏</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/wi5w56kPjq4" target="_blank" rel="noopener noreferrer"><span>四格竖屏</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=bBiYLZsy-3w" target="_blank" rel="noopener noreferrer"><span>第5集 离开</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=HOw_5PCMOvw" target="_blank" rel="noopener noreferrer"><span>第5集 露额头</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=HtkkSf_K3lk" target="_blank" rel="noopener noreferrer"><span>第5集 再次找来</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=n6ArxB0W1PE" target="_blank" rel="noopener noreferrer"><span>第5集 吻戏</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=OUkRGvqUbdw" target="_blank" rel="noopener noreferrer"><span>第5集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=RM2IMJWpGs8" target="_blank" rel="noopener noreferrer"><span>第6集 醉酒</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=7bcLTAQLTdI" target="_blank" rel="noopener noreferrer"><span>第6集 约人玩</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=aDAHVxm64vU" target="_blank" rel="noopener noreferrer"><span>第6集 被抛弃危机</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=aSTDaYJvmCM" target="_blank" rel="noopener noreferrer"><span>第6集 代驾</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=nFVvJ3SH4xs" target="_blank" rel="noopener noreferrer"><span>第6集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/EjMR40nKKs0" target="_blank" rel="noopener noreferrer"><span>演技挑战</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=qAEDqXz94VI" target="_blank" rel="noopener noreferrer"><span>第7集 拒绝作证</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=pW8wU8PpERs" target="_blank" rel="noopener noreferrer"><span>第7集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=6io36mHzYbg" target="_blank" rel="noopener noreferrer"><span>第8集 一个月提议</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=392dwK65c8E" target="_blank" rel="noopener noreferrer"><span>第8集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=ZRx9WzuiN0Q" target="_blank" rel="noopener noreferrer"><span>第9集 不幸起点</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=zyfbbBmw-Nk" target="_blank" rel="noopener noreferrer"><span>第9集 联系千伊瑟</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=5U0lb9VEcJU" target="_blank" rel="noopener noreferrer"><span>第10集 痛哭</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=DIY3vYS-jO0" target="_blank" rel="noopener noreferrer"><span>第10集 秘密</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=o_PT33OUQLI" target="_blank" rel="noopener noreferrer"><span>第10集 护住</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=3rE_tY1RPJk" target="_blank" rel="noopener noreferrer"><span>第10集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=uvW5nDzXgBs" target="_blank" rel="noopener noreferrer"><span>片段合集</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=-QauVf9TOXY" target="_blank" rel="noopener noreferrer"><span>拍摄现场幕后 1部</span><em class="xhs-src">YouTube</em></a></li></ul></div>
-                        
                     </div>
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 3. 给你梦想</div>
                         <div class="video-links"><button type="button" class="video-btn xhs-more" data-xhs="yt-more-gdd"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube<span class="video-count">6</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="yt-more-gdd"><li><a href="https://www.youtube.com/watch?v=eIF8nhm-pQs" target="_blank" rel="noopener noreferrer"><span>第9集 抢先看</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=zzeuV6xSXSM" target="_blank" rel="noopener noreferrer"><span>第9集 精彩片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=jDsyIEK8RLg" target="_blank" rel="noopener noreferrer"><span>第9集 嫉妒金成武</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=x9dE2E-tT7I" target="_blank" rel="noopener noreferrer"><span>第9集 金成武片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/hwJyi4tzBNg" target="_blank" rel="noopener noreferrer"><span>幕后 短视频</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=WHJk4DYa69U" target="_blank" rel="noopener noreferrer"><span>第9-10集 幕后</span><em class="xhs-src">YouTube</em></a></li></ul></div>
-                        
                     </div>
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 4. 暴君的厨师</div>
                         <div class="video-links"><button type="button" class="video-btn xhs-more" data-xhs="yt-more-pgs"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> YouTube<span class="video-count">12</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="yt-more-pgs"><li><a href="https://www.youtube.com/watch?v=q26Z7zsXQNM" target="_blank" rel="noopener noreferrer"><span>第3集 首次登场</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/JfuCJKPBoPQ" target="_blank" rel="noopener noreferrer"><span>救下吉金</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=392BAG53Y14" target="_blank" rel="noopener noreferrer"><span>第5集 秘密</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/TilejBXrH6U" target="_blank" rel="noopener noreferrer"><span>注视着智英</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/Z4HTtVp7LwU" target="_blank" rel="noopener noreferrer"><span>笑容片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=e3rlQfyQbQo" target="_blank" rel="noopener noreferrer"><span>迷你Q&amp;A</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=EE4Zq3kRKmA" target="_blank" rel="noopener noreferrer"><span>第10集 间谍宫女</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/4DDjrPvGL-M" target="_blank" rel="noopener noreferrer"><span>大结局 抢先看</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=A27z-DGTMA0" target="_blank" rel="noopener noreferrer"><span>大结局 片段</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/shorts/Or7JsakJPiA" target="_blank" rel="noopener noreferrer"><span>大结局 复仇</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=bfDVylpSbC0" target="_blank" rel="noopener noreferrer"><span>拍摄幕后</span><em class="xhs-src">YouTube</em></a></li><li><a href="https://www.youtube.com/watch?v=ZGCCRtkoFH4" target="_blank" rel="noopener noreferrer"><span>演员特辑</span><em class="xhs-src">YouTube</em></a></li></ul></div>
-                        
                     </div>
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #718bf5" aria-hidden="true"><use href="#i-video"></use></svg> 5. <span class="notranslate">首场个人粉丝见面会</span>（东京）</div>
@@ -1944,7 +2017,6 @@
                     <svg class="i" style="color: #eb924f;" aria-hidden="true"><use href="#i-image"></use></svg>
                     <h2>画报</h2>
                 </div>
-                
                 <div class="video-card-list">
                     <div class="video-card">
                         <div class="video-title"><svg class="i" style="color: #eb924f;" aria-hidden="true"><use href="#i-image"></use></svg> <span class="notranslate">COSMOPOLITAN</span> 26.11.18</div>
@@ -1954,11 +2026,9 @@
                         <div class="video-title"><svg class="i" style="color: #eb924f;" aria-hidden="true"><use href="#i-image"></use></svg> <span class="notranslate">SINGLES</span> 26.10.05</div>
                         <div class="video-links"><button type="button" class="video-btn xhs-more" data-xhs="grp-official-4532"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 官网<span class="video-count">2</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="grp-official-4532"><li><a href="https://m.singleskorea.com/star/2026/10/721971" target="_blank" rel="noopener noreferrer"><span>采访</span><em class="xhs-src">官网</em></a></li><li><a href="https://m.singleskorea.com/star/2026/10/721979" target="_blank" rel="noopener noreferrer"><span>视频</span><em class="xhs-src">官网</em></a></li></ul><button type="button" class="video-btn xhs-more" data-xhs="grp-xiaohongshu-4485"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 小红书<span class="video-count">3</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="grp-xiaohongshu-4485"><li><a href="https://www.xiaohongshu.com/explore/6ad0c063000000000a024091" target="_blank" rel="noopener noreferrer"><span>李周按《singles》拍摄花絮中字自翻</span><em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6ad76de2000000000c0094f2" target="_blank" rel="noopener noreferrer"><span>【261020】中字｜singles 海报拍摄幕后视频</span><em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6adb5d0a000000003301b45f" target="_blank" rel="noopener noreferrer"><span>【261023】中字｜singles 更新｜韩泰胜的魅力，是外貌？</span><em class="xhs-src">小红书</em></a></li></ul></div>
                     </div>
-                
                     
                     </div>
 </div>
-
             <div class="card">
                 <div class="card-header">
                     <svg class="i" style="color: #ff2442;" aria-hidden="true"><use href="#i-image"></use></svg>
@@ -1969,7 +2039,6 @@
                     <div class="video-links is-stack"><button type="button" class="video-btn xhs-more" data-xhs="xhs-ig-own"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 本人<span class="video-count">14</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="xhs-ig-own"><li><a href="https://www.xiaohongshu.com/explore/6ac3115e000000000202b972" target="_blank" rel="noopener noreferrer">【261005】李周按 & singlesmagazine<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6ac38bf6000000001b030907" target="_blank" rel="noopener noreferrer">【261005】韩泰胜律师的点点滴滴<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6ac89692000000001c01c900" target="_blank" rel="noopener noreferrer">【261009】Behind of SINGLES<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6acb5267000000001a027364" target="_blank" rel="noopener noreferrer">【261011】话剧《花的秘密》<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6accbaf1000000001a027075" target="_blank" rel="noopener noreferrer">【261012】快拍更新<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6acdf4ef000000001402ff1d" target="_blank" rel="noopener noreferrer">【261013】在韩泰胜与李周按的边界之间某处<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6ad5b127000000003100236e" target="_blank" rel="noopener noreferrer">【261019】韩泰胜<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6adf5ad6000000000e037f29" target="_blank" rel="noopener noreferrer">【261026】约会<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6ae860130000000036023cab" target="_blank" rel="noopener noreferrer">【261102】感谢大家观看《除你之外的恋爱》<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6aeed597000000001503e4d8" target="_blank" rel="noopener noreferrer">【261107】붉은머리<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6af49479000000001802f527" target="_blank" rel="noopener noreferrer">【261111】快拍更新<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6b051dbb000000002903e07d" target="_blank" rel="noopener noreferrer">【261124】多亏了许许多多大家的应援<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6b0804000000000016031ad7" target="_blank" rel="noopener noreferrer">【261126】in 2_weeks 어머니.zip<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6b0ff2b4000000002c015cb2" target="_blank" rel="noopener noreferrer">【261202】📒🖋️<em class="xhs-src">小红书</em></a></li></ul><button type="button" class="video-btn xhs-more" data-xhs="xhs-ig-rel"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg> 相关账号<span class="video-count">6</span><svg class="i xhs-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button><ul class="xhs-more-list" id="xhs-ig-rel"><li><a href="https://www.xiaohongshu.com/explore/6abf78b7000000001801652e" target="_blank" rel="noopener noreferrer">【261002】李周按所属社 YY entertainment<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6accdef4000000001402e35b" target="_blank" rel="noopener noreferrer">【261012】赵雅兰演员更新 IG｜李周按相关<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6acf396f000000000100affd" target="_blank" rel="noopener noreferrer">【261014】kbsdrama｜11 秒就能帮你招来恋人<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6ad1f3250000000015003c47" target="_blank" rel="noopener noreferrer">【261016】李周按所属社 YY Entertainment<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6adb43f6000000002a02bfb9" target="_blank" rel="noopener noreferrer">【261023】李周按所属社 YY<em class="xhs-src">小红书</em></a></li><li><a href="https://www.xiaohongshu.com/explore/6b0ff369000000003201c637" target="_blank" rel="noopener noreferrer">【261202】所属社 YY｜2026 粉丝见面会<em class="xhs-src">小红书</em></a></li></ul></div>
                 </div>
             </div>
-
             </div>
         </div>
     </div>
@@ -1991,7 +2060,6 @@
                 });
             });
         })();
-
         // 标签切换函数
         function switchTab(tabId, btnElement) {
             const contents = document.querySelectorAll('.tab-content');
@@ -2007,7 +2075,6 @@
         function toggleFAQ(element) {
             element.parentElement.classList.toggle('open');
         }
-
         // FAQ实时关键词搜索
         let faqSearchFrame = null;
         function filterFAQ() {
@@ -2047,7 +2114,6 @@
             </div>
         </div>
     </div>
-                
     <!-- 意见发送按钮 -->
     <button id="feedbackButton" type="button" aria-label="发送意见">
         <svg class="i" aria-hidden="true"><use href="#i-comment-dots"></use></svg>
@@ -2067,7 +2133,6 @@
                 <button id="feedbackClose" type="button">关闭</button>
                 <button id="feedbackSubmit" type="button">发送</button>
             </div>
-            
         </div>
     </div>
     <!-- 新版本提示 -->
@@ -2095,7 +2160,6 @@
             webhookType: "feishu",
             gasEndpoint: ""
         };
-
         const feedbackButton = document.getElementById("feedbackButton");
         const feedbackModal = document.getElementById("feedbackModal");
         const feedbackMessage = document.getElementById("feedbackMessage");
@@ -2105,7 +2169,6 @@
         const noticeModal = document.getElementById("noticeModal");
         const noticeClose = document.getElementById("noticeClose");
         const noticeTodayClose = document.getElementById("noticeTodayClose");
-
         function openModal(el) {
             el.style.display = "flex";
             document.body.classList.add("modal-open");
@@ -2116,7 +2179,6 @@
                 document.body.classList.remove("modal-open");
             }
         }
-
         feedbackButton.addEventListener("click", () => openModal(feedbackModal));
         feedbackClose.addEventListener("click", () => closeModal(feedbackModal));
         noticeClose.addEventListener("click", () => closeModal(noticeModal));
@@ -2124,7 +2186,6 @@
             storeSet("noticeClosedDate", today());
             closeModal(noticeModal);
         });
-
         feedbackModal.addEventListener("click", (event) => {
             if (event.target === feedbackModal) closeModal(feedbackModal);
         });
@@ -2136,11 +2197,9 @@
             if (feedbackModal.style.display === "flex") closeModal(feedbackModal);
             if (noticeModal.style.display === "flex") closeModal(noticeModal);
         });
-
         function today() {
             return new Date().toLocaleDateString("sv-SE");
         }
-
         // 隐私模式 / 禁用存储时不让脚本报错
         function storeGet(key) {
             try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -2148,13 +2207,11 @@
         function storeSet(key, value) {
             try { localStorage.setItem(key, value); } catch (e) {}
         }
-
         function mailtoLink(message) {
             const subject = encodeURIComponent("李周安指南 · 意见反馈");
             const body = encodeURIComponent(message);
             return "mailto:" + FEEDBACK_CONFIG.email + "?subject=" + subject + "&body=" + body;
         }
-
         async function sendFeedback(message) {
             const cfg = FEEDBACK_CONFIG;
             if (cfg.mode === "webhook" && cfg.webhook) {
@@ -2198,7 +2255,6 @@
             const ok = res.ok && (data.success === true || data.success === "true");
             return { ok: ok, error: ok ? "" : (data.message || "HTTP " + res.status) };
         }
-
         feedbackSubmit.addEventListener("click", async () => {
             const message = feedbackMessage.value.trim();
             if (!message) {
@@ -2226,14 +2282,12 @@
                 feedbackSubmit.disabled = false;
             }
         });
-
         // 首次访问提示弹窗
         const closedDate = storeGet("noticeClosedDate");
         if (closedDate !== today()) {
             noticeModal.style.display = "flex";
             document.body.classList.add("modal-open");
         }
-
         /*
          * 新版本检查：GitHub Pages 会把页面缓存约 10 分钟。
          * 这里在后台用 no-store 拉一份最新的 index.html，和上次的指纹比对，
@@ -2244,13 +2298,11 @@
             if (!window.fetch) return;
             const conn = navigator.connection;
             if (conn && conn.saveData) return;
-
             const LAST_KEY = "guide.checkAt";
             const TAG_KEY = "guide.tag";
             const last = Number(storeGet(LAST_KEY) || 0);
             if (Date.now() - last < 5 * 60 * 1000) return;
             storeSet(LAST_KEY, String(Date.now()));
-
             /* 只发 HEAD，比对 ETag / Last-Modified，不再下载整页 */
             const run = () => {
                 fetch(location.pathname + "?_=" + Date.now(), {
@@ -2285,7 +2337,6 @@
             }
         })();
     </script>
-
     <!-- 相册内页 / 大图查看 / 长按菜单 -->
     <div class="album-sheet" id="albumSheet" role="dialog" aria-modal="true" aria-label="相册" aria-hidden="true">
         <div class="album-sheet-head">
@@ -2298,7 +2349,6 @@
         <div class="album-note" id="albumNote" hidden></div>
         <div class="album-photo-grid" id="albumPhotoGrid"></div>
     </div>
-
     <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="查看照片" aria-hidden="true">
         <div class="viewer-bar">
             <span id="viewerCounter">1 / 1</span>
@@ -2320,7 +2370,6 @@
             </a>
         </div>
     </div>
-
     
     <script>
     (function () {
@@ -2377,7 +2426,6 @@
                 ]
             }
         ];
-
         var albumGrid = document.getElementById("albumGrid");
         var albumSheet = document.getElementById("albumSheet");
         var albumBack = document.getElementById("albumBack");
@@ -2396,14 +2444,11 @@
         var dlText = document.getElementById("dlText");
         var currentFileUrl = "";
         var currentFileName = "";
-
         var currentAlbum = null;
         var currentIndex = 0;
-
         function lock(on) {
             document.body.classList.toggle("modal-open", on);
         }
-
         function renderAlbums() {
             var html = "";
             GALLERY_ALBUMS.forEach(function (a) {
@@ -2421,14 +2466,12 @@
             /* 相册数直接用真实数量，不再补占位卡 */
             albumGrid.innerHTML = html;
         }
-
         function findAlbum(id) {
             for (var i = 0; i < GALLERY_ALBUMS.length; i++) {
                 if (GALLERY_ALBUMS[i].id === id) return GALLERY_ALBUMS[i];
             }
             return null;
         }
-
         function openAlbum(id) {
             var album = findAlbum(id);
             if (!album) return;
@@ -2460,13 +2503,11 @@
             albumSheet.setAttribute("aria-hidden", "false");
             lock(true);
         }
-
         function closeAlbum() {
             albumSheet.classList.remove("open");
             albumSheet.setAttribute("aria-hidden", "true");
             if (!photoViewer.classList.contains("open")) lock(false);
         }
-
         /* ── 大图：横向轮播，拖动时相邻照片跟着走，松手吸附 ── */
         var slides = [];
         var trackOffset = 0;
@@ -2475,7 +2516,6 @@
         var startX = 0, startY = 0, horizontal = false;
         var dragStartTime = 0;
         var stageW = 0;
-
         function buildViewer() {
             if (!currentAlbum) return;
             var html = "";
@@ -2491,7 +2531,6 @@
             });
             ensureLoaded(currentIndex);
         }
-
         /* 后台把原图换上；当前这张优先，左右各一张次之，再远的延后 */
         function loadFull(i) {
             if (!currentAlbum || i < 0 || i >= slides.length) return;
@@ -2508,7 +2547,6 @@
             };
             full.src = currentAlbum.photos[i].view || currentAlbum.photos[i].file;
         }
-
         function ensureLoaded(center) {
             loadFull(center);
             loadFull(center + 1);
@@ -2518,7 +2556,6 @@
                 loadFull(center - 2);
             }, 260);
         }
-
         /* 当前这张在画面出来之后，后台换成原图：长按照片保存的就是原图 */
         var hiResTimer = null;
         function scheduleHiRes(i) {
@@ -2537,26 +2574,22 @@
                 hi.src = currentAlbum.photos[i].file;
             }, 900);
         }
-
         function updateSpinner() {
             var img = slides[currentIndex];
             var ready = img && img.complete && img.naturalWidth > 0;
             if (viewerSpinner) viewerSpinner.style.opacity = ready ? "0" : "1";
         }
-
         /* 当前这张是否已经是清晰版 */
         function updateLoading() {
             var img = slides[currentIndex];
             var sharp = img && img.getAttribute("data-sharp") === "1";
             if (viewerLoading) viewerLoading.style.opacity = sharp ? "0" : "1";
         }
-
         function applyTransform(px, animate) {
             if (!stageW) stageW = viewerStage.clientWidth || 1;
             viewerTrack.style.transition = animate ? "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
             viewerTrack.style.transform = "translate3d(" + px + "px,0,0)";
         }
-
         function goTo(i, animate) {
             if (!currentAlbum) return;
             var max = currentAlbum.photos.length - 1;
@@ -2578,7 +2611,6 @@
             updateSpinner();
             updateLoading();
         }
-
         function openViewer(index) {
             if (!currentAlbum) return;
             currentIndex = index;
@@ -2590,28 +2622,24 @@
             goTo(index, false);
             requestAnimationFrame(function () { goTo(index, false); });
         }
-
         function closeViewer() {
             resetDismiss();
             photoViewer.classList.remove("open");
             photoViewer.setAttribute("aria-hidden", "true");
             if (!albumSheet.classList.contains("open")) lock(false);
         }
-
         /* 相册列表点击 */
         albumGrid.addEventListener("click", function (e) {
             var btn = e.target.closest(".album[data-album]");
             if (!btn) return;
             openAlbum(btn.getAttribute("data-album"));
         });
-
         /* 相册内照片：点击看大图（长按交给系统，微信里可直接存相册） */
         albumPhotoGrid.addEventListener("click", function (e) {
             var tile = e.target.closest(".album-photo");
             if (!tile) return;
             openViewer(parseInt(tile.getAttribute("data-index"), 10));
         });
-
         /* ── 大图手势：单指翻页 / 双指缩放 / 双击放大 / 放大后拖动画面 / 下滑关闭 ── */
         var pointers = new Map();
         var pinchState = null;
@@ -2621,16 +2649,13 @@
         var lastTapAt = 0;
         var viewerBar = photoViewer.querySelector(".viewer-bar");
         var viewerActions = photoViewer.querySelector(".viewer-actions");
-
         function activeImg() { return slides[currentIndex] || null; }
-
         function applyZoom(animate) {
             var img = activeImg();
             if (!img) return;
             img.style.transition = animate ? "transform 0.22s cubic-bezier(0.22,1,0.36,1)" : "none";
             img.style.transform = "translate3d(" + zoom.x + "px," + zoom.y + "px,0) scale(" + zoom.s + ")";
         }
-
         function clampZoom() {
             var rect = viewerStage.getBoundingClientRect();
             var maxX = Math.max(0, (rect.width * (zoom.s - 1)) / 2);
@@ -2640,7 +2665,6 @@
             if (zoom.y > maxY) zoom.y = maxY;
             if (zoom.y < -maxY) zoom.y = -maxY;
         }
-
         function resetZoom() {
             zoom.s = 1;
             zoom.x = 0;
@@ -2650,7 +2674,6 @@
                 im.style.transform = "";
             });
         }
-
         function zoomAt(scale, clientX, clientY) {
             var rect = viewerStage.getBoundingClientRect();
             var px = clientX - (rect.left + rect.width / 2);
@@ -2661,7 +2684,6 @@
             clampZoom();
             applyZoom(true);
         }
-
         /* ── 下滑关闭：图片跟着手往下走，背景逐渐透明，松手决定关闭还是弹回 ── */
         function applyDismiss(dy) {
             var p = Math.min(1, dy / 340);
@@ -2671,7 +2693,6 @@
             viewerBar.style.opacity = String(1 - p);
             viewerActions.style.opacity = String(1 - p);
         }
-
         function resetDismiss() {
             viewerStage.style.transition = "";
             viewerStage.style.transform = "";
@@ -2679,7 +2700,6 @@
             viewerBar.style.opacity = "";
             viewerActions.style.opacity = "";
         }
-
         function finishDismiss(close) {
             dismissState = null;
             viewerStage.style.transition = "transform 0.26s cubic-bezier(0.22,1,0.36,1)";
@@ -2701,12 +2721,10 @@
                 setTimeout(function () { viewerStage.style.transition = ""; }, 280);
             }
         }
-
         viewerStage.addEventListener("pointerdown", function (e) {
             if (!slides.length) return;
             pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
             try { viewerStage.setPointerCapture(e.pointerId); } catch (err) {}
-
             if (pointers.size === 2) {
                 var pts = Array.from(pointers.values());
                 pinchState = {
@@ -2729,10 +2747,8 @@
             dragStartTime = Date.now();
             stageW = viewerStage.clientWidth || 1;
         });
-
         viewerStage.addEventListener("pointermove", function (e) {
             if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
             /* 双指缩放 */
             if (pinchState && pointers.size >= 2) {
                 var pts = Array.from(pointers.values());
@@ -2747,7 +2763,6 @@
                 }
                 return;
             }
-
             /* 放大后单指拖动画面 */
             if (panState && pointers.size === 1) {
                 zoom.x = panState.ox + (e.clientX - panState.x);
@@ -2756,13 +2771,11 @@
                 applyZoom(false);
                 return;
             }
-
             if (dismissState) {
                 dismissState.dy = Math.max(0, e.clientY - dismissState.startY);
                 applyDismiss(dismissState.dy);
                 return;
             }
-
             if (!dragging) return;
             var dx = e.clientX - startX;
             var dy = e.clientY - startY;
@@ -2785,7 +2798,6 @@
             }
             applyTransform(off, false);
         });
-
         function endDrag() {
             if (!dragging) return;
             dragging = false;
@@ -2798,17 +2810,14 @@
             if (dx >= threshold || velocity > 0.35) { goTo(currentIndex - 1); return; }
             goTo(currentIndex);
         }
-
         function pointerEnd(e) {
             pointers.delete(e.pointerId);
             try { viewerStage.releasePointerCapture(e.pointerId); } catch (err) {}
-
             if (dismissState) {
                 var ddy = dismissState.dy;
                 finishDismiss(ddy > 110);
                 return;
             }
-
             if (pinchState) {
                 if (pointers.size < 2) {
                     pinchState = null;
@@ -2818,11 +2827,8 @@
                 }
                 return;
             }
-
             if (panState) { panState = null; return; }
-
             if (!dragging) return;
-
             /* 双击放大 / 还原 */
             var taps = Math.abs(dragOffX) < 8 && Math.abs(e.clientX - startX) < 8;
             var now = Date.now();
@@ -2844,11 +2850,9 @@
             stageW = viewerStage.clientWidth || 1;
             goTo(currentIndex, false);
         });
-
         /* 按钮 */
         albumBack.addEventListener("click", closeAlbum);
         viewerClose.addEventListener("click", closeViewer);
-
         /* 下载原图：用浏览器原生下载（可暂停 / 取消 / 续传） */
         viewerDownload.addEventListener("click", function () {
             if (!currentFileUrl) return;
@@ -2859,7 +2863,6 @@
                 dlText.textContent = "下载原图";
             }, 1400);
         });
-
         document.addEventListener("keydown", function (e) {
             if (e.key === "Escape") {
                 if (photoViewer.classList.contains("open")) { closeViewer(); return; }
@@ -2883,7 +2886,6 @@
                 e.preventDefault();
             }
         });
-
         /* ── 预加载：先把这个相册最可能看到的几张备好，点开就不用等 ── */
         function prefetch(urls) {
             urls.forEach(function (u) {
@@ -2892,12 +2894,10 @@
                 im.src = u;
             });
         }
-
         window.__galleryThumbs = [];
         GALLERY_ALBUMS.forEach(function (a) {
             a.photos.forEach(function (ph) { window.__galleryThumbs.push(ph.src); });
         });
-
         function prefetchAllThumbs() {
             /* 弱网 / 省流量模式下不抢带宽 */
             var conn = navigator.connection || navigator.mozConnection || null;
@@ -2918,9 +2918,7 @@
                 im.src = urls[i];
             })();
         }
-
         renderAlbums();
-
         /* 页面加载完就开始在后台预热所有缩略图（每张约 14KB，顺序加载） */
         if (document.readyState === "complete") {
             setTimeout(prefetchAllThumbs, 300);
@@ -2931,7 +2929,6 @@
         }
     })();
     </script>
-
     <script>
     /* 注册 Service Worker：第一次照常下载，之后图片走本地缓存 */
     if ("serviceWorker" in navigator) {
@@ -2954,9 +2951,6 @@
     }
     </script>
 
-    
-
-
     <script>
 (function () {
     function layout() {
@@ -2971,7 +2965,6 @@
         var lists = document.querySelectorAll(".xhs-more-list");
         for (var j = 0; j < lists.length; j++) lists[j].style.maxHeight = "0px";
     }
-
     document.addEventListener("click", function (e) {
         var btn = e.target.closest ? e.target.closest(".xhs-more") : null;
         if (!btn) return;
@@ -2988,12 +2981,10 @@
             btn.setAttribute("aria-expanded", "true");
         }
     });
-
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", layout);
     else layout();
 })();
 </script>
-
 <script>
 (function () {
     var modal = document.createElement("div");
@@ -3007,12 +2998,9 @@
         '<a class="xhs-pv-open" href="#" target="_blank" rel="noopener noreferrer">在小红书打开</a>' +
         '</div></div>';
     document.body.appendChild(modal);
-
     var titleEl = modal.querySelector(".xhs-pv-title");
     var openEl = modal.querySelector(".xhs-pv-open");
-
     function close() { modal.classList.remove("open"); }
-
     document.addEventListener("click", function (e) {
         var a = e.target.closest ? e.target.closest(".xhs-more-list a") : null;
         if (!a) return;
@@ -3025,7 +3013,6 @@
         openEl.setAttribute("href", href);
         modal.classList.add("open");
     });
-
     modal.addEventListener("click", function (e) {
         if (e.target === modal) close();
     });
