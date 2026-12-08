@@ -1848,6 +1848,21 @@
                             <div class="faq-note">原动力：想让说「你做不到」的人看看的固执和自尊心——「你们凭什么断定我的极限」；现在的动力是「今年要比去年更成长」。</div>
                         </div></div>
                     </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 看哪部电影哭得最厉害？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">《世上最美的离别》《一个明星的诞生》《和声》《7号房的礼物》等等。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Q. 看得最多的电影是什么？</span>
+                            <svg class="i" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </div>
+                        <div class="faq-answer"><div class="faq-answer-inner">《风愿》（<span class="notranslate">바람</span>，2009）。</div></div>
+                    </div>
+
 
                 </div>
             </div>
@@ -2403,11 +2418,13 @@
                 title: "周安幼年体",
                 photos: (function () {
                     var list = [];
+                    var V = { 3896: "?v=2" };
                     for (var n = 3887; n <= 3904; n++) {
+                        var suf = V[n] || "";
                         list.push({
-                            src: "thumbs/g4_" + n + ".webp",
-                            view: "view/g4_" + n + ".jpg",
-                            file: "gallery4/IMG_" + n + ".JPG",
+                            src: "thumbs/g4_" + n + ".webp" + suf,
+                            view: "view/g4_" + n + ".jpg" + suf,
+                            file: "gallery4/IMG_" + n + ".JPG" + suf,
                             name: "이주안_" + n + ".JPG"
                         });
                     }
